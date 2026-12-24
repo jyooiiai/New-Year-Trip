@@ -14,20 +14,6 @@ body{margin:0;background:#fffdf7;color:#204d69;font:15px Arial,sans-serif}
 main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 header{height:calc(min(85.23vw,475px) + env(safe-area-inset-top));flex:none;position:relative;isolation:isolate;overflow:hidden;background:#087495;color:white;text-align:center;padding-top:calc(min(6vw,38px) + env(safe-area-inset-top));text-shadow:0 2px 8px #00325280}
 header object{pointer-events:none;position:absolute;bottom:0;left:0;width:100%;height:min(85.23vw,475px);z-index:-2}
-.tide{display:none}
-@media (prefers-reduced-motion:no-preference){
- .tide{display:block;position:fixed;inset:0;z-index:5;overflow:hidden;pointer-events:none;animation:clear 1.85s forwards}
- .water{position:absolute;inset:0;background:linear-gradient(#adeedf,#69dfd7 18%,#40c8cb 50%,#2196b7);animation:recede 1.8s cubic-bezier(.53,.05,.32,.98) forwards}
- .water svg{position:absolute;bottom:calc(100% - 2px);width:200%;height:120px;stroke:none;animation:swell 2s ease-in-out forwards}
- .water svg:first-child{left:-10%;fill:#fff;opacity:1;animation-direction:reverse}
- .water svg:nth-child(2){left:-7%;fill:#e1fff4;bottom:calc(100% - 17px)}
- .water svg:nth-child(3){left:-16%;fill:#adeedf;bottom:calc(100% - 32px);animation-duration:2.6s}
- .water:after{content:'';position:absolute;inset:-44px 0 0;background:radial-gradient(circle at 25% 40%,#ffffff85 1px,transparent 2px) 0 0/73px 91px,radial-gradient(circle at 80% 50%,transparent 3px,#ffffff60 4px,transparent 5px) 0 0/117px 141px;mask-image:linear-gradient(black,transparent 65%);animation:drift 1.8s ease-out forwards}
-}
-@keyframes recede{0%{transform:translateY(0)}22%{transform:translateY(16%)}35%{transform:translateY(12%)}100%{transform:translateY(calc(100% + 125px))}}
-@keyframes swell{to{transform:translateX(-40%)}}
-@keyframes drift{to{background-position:22px -105px,-17px -64px}}
-@keyframes clear{100%{visibility:hidden}}
 small{font-size:clamp(10px,2.65vw,14px);letter-spacing:.22em;font-weight:bold}
 small:before,small:after{content:'✦';margin:0 10px}
 @font-face{font-family:Pacifico;src:url(fonts/pacifico.woff2) format('woff2');font-display:swap}
@@ -95,21 +81,14 @@ h1 svg{display:block;width:5.96em;height:1.42em;margin:auto;fill:currentColor;st
 h1 text{font:100px Pacifico,cursive}
 @media (prefers-reduced-motion:no-preference){
  /* Trace the Pacifico pen strokes once, then leave the full text unmasked. */
- h1 text{animation:trace 3.7s step-end}
- #ink path{stroke-dasharray:1 1;animation:write var(--speed) linear calc(1.05s + var(--start)) both}
+ h1 text{animation:trace 2.65s step-end}
+ #ink path{stroke-dasharray:1 1;animation:write var(--speed) linear var(--start) both}
 }
 @keyframes trace{from{mask:url(#ink)}to{mask:none}}
 @keyframes write{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
-<div class="tide" aria-hidden="true">
- <div class="water">
-  <svg viewBox="0 0 800 120" preserveAspectRatio="none"><path id="crest" d="M0 60 Q65 2 143 43 T300 60 T460 37 T623 65 T800 39 V120 H0Z"/></svg>
-  <svg viewBox="0 0 800 120" preserveAspectRatio="none"><use href="#crest"/></svg>
-  <svg viewBox="0 0 800 120" preserveAspectRatio="none"><use href="#crest"/></svg>
- </div>
-</div>
 <main>
 <header>
 <object data="summer.svg?v=4" type="image/svg+xml" tabindex="-1" aria-hidden="true"></object>
