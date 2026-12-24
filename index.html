@@ -42,14 +42,13 @@ i{position:absolute;left:-54px;top:20px;background:#d9f7f3;border-radius:100%;wi
 i svg{width:23px;height:23px}
 time{display:block;font-size:12px;font-weight:bold;letter-spacing:.055em;color:#077582}
 strong{display:block;margin:5px 0;font-size:17px;letter-spacing:-.025em}
-span,p,footer{font-size:14px;line-height:1.5;color:#536f82}
+span,p{font-size:14px;line-height:1.5;color:#536f82}
 summary>svg{position:absolute;right:0;top:42%;color:#64829c;width:18px}
 [open] summary>svg{transform:rotate(180deg)}
 p{margin:-4px 0 8px}
 a{display:flex;align-items:center;gap:6px;color:#126d9f;text-decoration:none;min-height:44px;font-size:14px}
 a svg{width:17px}
 article{padding-bottom:14px}
-footer{text-align:center;font-size:12px;margin-top:20px}
 nav.second:before{transform:translateX(100%)}
 button,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 details[open] i{background:#94e8dd;color:#12638f}
@@ -125,7 +124,7 @@ section:before{content:"";position:absolute;inset:0;border-radius:inherit;z-inde
 .night section{color:#652d44}
 .night nav:before{background:#ff9cc1;box-shadow:none}
 .night section nav button[aria-pressed=true]{color:#551832}
-.night section :is(span,p,footer,.credit,nav button){color:#785467}
+.night section :is(span,p,.credit,nav button){color:#785467}
 .night section :is(time,a){color:#a42355}
 .night h2 svg,.night summary>svg{color:#ca4779}
 .night details i{background:#ffd8e7;color:#af275e}
@@ -218,7 +217,6 @@ section:before{content:"";position:absolute;inset:0;border-radius:inherit;z-inde
 <nav aria-label="Itinerary day"><button>Day 1 <b>31 Dec</b></button><button>Day 2 <b>1 Jan</b></button></nav>
 <h2></h2>
 <div id="plan"></div>
-<footer>Times are approximate · Malaysia time (MYT)</footer>
 </section>
 </main>
 <dialog id="viewer" aria-label="Enlarged place photo">
