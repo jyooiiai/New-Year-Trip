@@ -125,6 +125,7 @@ section:before{content:"";position:absolute;inset:0;border-radius:inherit;z-inde
 .night section nav button[aria-pressed=true]{color:#551832}
 .night section :is(span,p,.credit,nav button){color:#49637a}
 .night section a{color:#963557}
+.night time{color:#671638}
 .night summary>svg{color:#ad446a}
 .night summary i{background:#ffc8da;color:#92294e}
 .night details:before{border-color:#e68ca6}
@@ -185,6 +186,13 @@ html:has(.sheet[open]){overflow:hidden}
 .sheet progress{display:block;width:100%;height:10px;margin:7px 0;accent-color:var(--accent)}
 #save-note{font-size:13px}
 @media(prefers-reduced-motion:no-preference){.sheet[open]{animation:rise .22s ease-out}}
+#safety ul{margin:0;padding-left:19px;line-height:1.45}
+#safety li::marker{color:var(--accent)}
+#safety li+li{margin-top:6px}
+.daylight{padding:13px;border-radius:16px;background:linear-gradient(115deg,#ffe4ea,#fff0cb)}
+.daylight h3{margin:0 0 9px;color:#753750;font-size:14px}
+.daylight ul li{font-size:14px}
+.daylight time{display:inline-block;float:right;font-size:14px;letter-spacing:0}
 </style>
 </head>
 <body>
@@ -263,16 +271,43 @@ html:has(.sheet[open]){overflow:hidden}
 </dialog>
 <dialog class="sheet" id="safety" aria-labelledby="safety-title">
  <form method="dialog"><h2 id="safety-title">Safety tips</h2><button autofocus aria-label="Close safety tips"></button></form>
+ <div class="daylight">
+  <h3>Port Dickson · Estimated times (MYT)</h3>
+  <ul>
+   <li>Sunset · 31 Dec 2026 <time datetime="2026-12-31T19:15:00+08:00">7:15 PM</time></li>
+   <li>Sunrise · 1 Jan 2027 <time datetime="2027-01-01T07:17:00+08:00">7:17 AM</time></li>
+  </ul>
+ </div>
  <h3>Before you leave</h3>
- <p>Confirm late check-in at The Best Location. Save the address and check holiday opening hours and the weather forecast.</p>
+ <ul>
+  <li>Confirm late check-in at The Best Location and save the hotel address.</li>
+  <li>Check holiday opening hours and the weather forecast.</li>
+ </ul>
  <h3>Sunset at the beach</h3>
- <p>Follow beach flags and posted warnings. Stay out of the water after dark. If you hear thunder, head inside a building or enclosed car and wait 30 minutes after the last thunder.</p>
+ <ul>
+  <li>Follow beach flags and posted warnings.</li>
+  <li>Stay out of the water after dark.</li>
+  <li>If you hear thunder, shelter in a building or enclosed car. Wait 30 minutes after the last thunder before going back outside.</li>
+ </ul>
  <h3>Waterfront countdown</h3>
- <p>Pick a meeting spot away from the crowd and share a pin for your parked car. Stay behind fireworks barriers and arrange a sober ride back.</p>
+ <ul>
+  <li>Pick a meeting spot away from the crowd.</li>
+  <li>Share a pin for your parked car.</li>
+  <li>Stay behind the fireworks barriers.</li>
+  <li>Arrange a sober ride back to the hotel.</li>
+ </ul>
  <h3>Tanjung Tuan trail</h3>
- <p>Check the trail is open, wear shoes with grip and carry water. Stay on marked paths, keep food away from monkeys and turn back if the trail gets slippery.</p>
+ <ul>
+  <li>Check that the trail is open before you set out.</li>
+  <li>Wear shoes with grip and carry water.</li>
+  <li>Stay on marked paths and turn back if the trail gets slippery.</li>
+  <li>Keep food away from monkeys.</li>
+ </ul>
  <h3>In an emergency</h3>
- <p>Call 999 in Malaysia. Give your location and the nearest landmark.</p>
+ <ul>
+  <li>Call <strong>999</strong> in Malaysia.</li>
+  <li>Give your location and the nearest landmark.</li>
+ </ul>
 </dialog>
 <dialog id="viewer" aria-label="Enlarged place photo">
  <img alt="">
