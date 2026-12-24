@@ -53,23 +53,16 @@ details[open] i{background:#94e8dd;color:#12638f}
 @media (prefers-reduced-motion:no-preference){
  nav:before{transition:transform .4s cubic-bezier(.25,1.35,.4,1)}
  button,summary,a{transition:transform .18s,color .2s}
- button:active,summary:active,a:active{transform:scale(.965)}
+ button:active,a:active{transform:scale(.965)}
  summary>svg{transition:transform .3s}
  i{transition:background .3s}
- [open] i,button[aria-pressed=true] svg{animation:bob .5s}
- [open] i:before{content:'';position:absolute;inset:0;border:2px solid #6acafa;border-radius:50%;animation:ripple .6s both}
- [open] article{animation:rise .32s both}
+ button[aria-pressed=true] svg{animation:bob .5s}
  .switching details{animation:rise .36s backwards;animation-delay:calc(var(--order) * 45ms)}
  .switching h2 svg{animation:bob .55s}
- @supports selector(details::details-content){
-  details{interpolate-size:allow-keywords}
-  details::details-content{height:0;overflow:clip;transition:height .3s,content-visibility .3s allow-discrete}
-  details[open]::details-content{height:auto}
- }
+
 }
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
 @keyframes bob{30%{transform:translateY(-5px) rotate(-12deg) scale(1.15)}65%{transform:translateY(2px) rotate(8deg)}}
-@keyframes ripple{to{transform:scale(1.65);opacity:0}}
 .friends{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,557.33px);aspect-ratio:440/375;pointer-events:none;z-index:1}
 .friend{position:absolute;width:36%;height:37%;border-radius:50%;pointer-events:auto}
 .friend:focus-visible{outline:3px dashed white}
@@ -87,6 +80,25 @@ h1 text{font:100px Pacifico,cursive}
 }
 @keyframes trace{from{mask:url(#ink)}to{mask:none}}
 @keyframes write{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.panel{overflow:hidden}
+article{padding-top:4px}
+details.closing summary>svg{transform:none}
+.thumbnail{position:relative;padding:0;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;overflow:hidden;margin-top:10px;background:#d9f7f3}
+.thumbnail img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumbnail svg{position:absolute;right:9px;bottom:9px;background:#06475abb;color:white;width:31px;height:31px;padding:6px;border-radius:50%}
+[data-place] a{font-size:12px;text-decoration:underline;text-underline-offset:3px}
+[data-place] .credit{font-size:11px;line-height:1.4;color:#536f82;overflow-wrap:anywhere}
+html:has(#viewer[open]){overflow:hidden}
+#viewer{border:0;background:#041e2af7;color:white;max-width:none;max-height:none;width:100%;height:100%;padding:env(safe-area-inset-top) 0 max(16px,env(safe-area-inset-bottom));cursor:pointer}
+#viewer[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:15px}
+#viewer img{width:100%;height:100%;object-fit:contain}
+#viewer button{margin:auto;background:#ffffff20;color:white;padding:0 22px;height:48px}
+@media (prefers-reduced-motion:no-preference){
+ .photo-frame{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease}
+ .photo-frame.ready{grid-template-rows:1fr}
+ .photo-frame>div{overflow:hidden}
+ #viewer[open] img{animation:rise .25s ease-out}
+}
 </style>
 </head>
 <body>
@@ -125,6 +137,10 @@ h1 text{font:100px Pacifico,cursive}
 <footer>Times are approximate · Malaysia time (MYT)</footer>
 </section>
 </main>
+<dialog id="viewer" aria-label="Enlarged place photo">
+ <img alt="">
+ <button autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></svg>Tap to close</button>
+</dialog>
 <script>
 const beach=document.querySelector('header object')
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
@@ -157,6 +173,7 @@ document.querySelectorAll('.friend').forEach(button=>{
  }
 })
 const icons={
+ expand:'M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5',
  directions:'M21 3L3 10l8 3 3 8Z',
  sunset:'M2 17h20M5 21h14M6 17a6 6 0 0 1 12 0M12 8V5M3 9l2 2M21 9l-2 2M2 14h1M21 14h1',
  sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
@@ -185,6 +202,118 @@ const days=[
  ['meal','12:30 PM','Local lunch','Coconut Bay or Lucky King Bun','Try 椰树下玉记面馆 near Coconut Bay for noodles, or share the signature curry chicken bun (咖喱鸡面包) at 好运面包王.',['椰树下玉记面馆 Coconut Bay','好运面包王 Lucky King Bun']]
  ]
 ]
+const viewer=document.querySelector('#viewer')
+const large=viewer.querySelector('img')
+viewer.onclick=()=>viewer.close()
+viewer.onclose=()=>large.removeAttribute('src')
+
+const searches={
+ 'Pantai Cahaya Negeri':'"Cahaya Negeri"',
+ 'Pantai Saujana':'"Pantai Saujana"',
+ 'Dedaun Restaurant':'"Dedaun" "Port Dickson"',
+ 'Port Dickson Waterfront':'"PD Waterfront" OR "Port Dickson Waterfront" OR "Waterfront Port Dickson"',
+ 'ZUS Coffee':'"ZUS Coffee" "Port Dickson"',
+ 'Tanjung Tuan Lighthouse':'"Cape Rachado Lighthouse" OR "Rumah Api Tanjung Tuan" OR "Tanjung Tuan Lighthouse"',
+ 'Barbosa Cove':'"Barbosa Cove"',
+ '椰树下玉记面馆 Coconut Bay':'"玉记面馆" OR "Coconut Bay" "Port Dickson"',
+ '好运面包王 Lucky King Bun':'"Lucky King Bun" "Port Dickson"'
+}
+const photos=new Map()
+async function findPhoto(place){
+ const params=new URLSearchParams({
+  origin:'*',action:'query',format:'json',formatversion:'2',
+  generator:'search',gsrnamespace:'6',gsrlimit:'5',
+  gsrsearch:'('+searches[place]+') filetype:bitmap',
+  prop:'imageinfo',iiprop:'url|extmetadata|mime',iiurlwidth:'1280',
+  iiextmetadatafilter:'Artist|LicenseShortName'
+ })
+ const response=await fetch('https://commons.wikimedia.org/w/api.php?'+params,{signal:AbortSignal.timeout(8000)})
+ if(!response.ok) throw new Error('Photo search unavailable')
+ const result=await response.json()
+ const pages=result.query?.pages || []
+ for(const page of pages.sort((a,b)=>a.index-b.index)){
+  const info=page.imageinfo?.[0]
+  const meta=info?.extmetadata
+  const license=meta?.LicenseShortName?.value
+  if(!info?.thumburl?.startsWith('https://upload.wikimedia.org/') ||
+     !info.descriptionurl?.startsWith('https://commons.wikimedia.org/') ||
+     !/^(CC BY(-SA)? [1-4]\.0|CC0|Public domain)$/i.test(license) ||
+     !['image/jpeg','image/webp'].includes(info.mime)) continue
+  const author=new DOMParser().parseFromString(meta.Artist?.value || '', 'text/html').body.textContent.trim()
+  if(!author && license.startsWith('CC BY')) continue
+  return {src:info.thumburl,credit:[author,license,'Wikimedia Commons'].filter(Boolean).join(' · '),url:info.descriptionurl}
+ }
+}
+async function showPhoto(container,place){
+ const link=document.createElement('a')
+ link.target='_blank'
+ link.rel='noopener'
+ link.href='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(place+' Port Dickson Malaysia')
+ link.textContent='Search photos of '+place
+ container.append(link)
+ try{
+  if(!photos.has(place)) photos.set(place,findPhoto(place))
+  const photo=await photos.get(place)
+  if(!photo) return
+  const image=new Image()
+  image.alt=place
+  image.src=photo.src
+  await image.decode()
+  const thumb=document.createElement('button')
+  thumb.className='thumbnail'
+  thumb.setAttribute('aria-label','Enlarge photo of '+place)
+  thumb.innerHTML=icon('expand')
+  thumb.prepend(image)
+  thumb.onclick=()=>{
+   large.src=image.src
+   large.alt=place
+   viewer.showModal()
+  }
+  // Let the panel reach its natural height before revealing a cached photo.
+  const panel=container.closest('.panel')
+  await Promise.allSettled(panel.getAnimations().map(animation=>animation.finished))
+  link.href=photo.url
+  link.textContent=photo.credit
+  link.className='credit'
+  const frame=document.createElement('div')
+  frame.className='photo-frame'
+  frame.appendChild(document.createElement('div')).append(thumb)
+  container.prepend(frame)
+  requestAnimationFrame(()=>requestAnimationFrame(()=>frame.classList.add('ready')))
+ }catch{
+  photos.delete(place)
+ }
+}
+
+function setupStop(stop){
+ const panel=stop.querySelector('.panel')
+ let motion
+ let expanded=false
+ stop.querySelector('summary').onclick=event=>{
+  event.preventDefault()
+  expanded=!expanded
+  const from=stop.open?panel.getBoundingClientRect().height:0
+  motion?.cancel()
+  stop.open=true
+  stop.classList.toggle('closing',!expanded)
+  if(expanded){
+   for(const slot of panel.querySelectorAll('[data-place]:empty')) showPhoto(slot,slot.dataset.place)
+  }
+  const finish=()=>{
+   motion=null
+   stop.open=expanded
+   stop.classList.remove('closing')
+  }
+  if(reducedMotion.matches) return finish()
+  const full=panel.scrollHeight
+  motion=panel.animate([
+   {height:from+'px',opacity:Math.min(1,from/full)},
+   {height:expanded?full+'px':'0px',opacity:expanded?1:0}
+  ],{duration:expanded?360:280,easing:'cubic-bezier(.25,.75,.25,1)'})
+  motion.onfinish=finish
+ }
+}
+
 const buttons=document.querySelectorAll('nav button')
 buttons.forEach((button,i)=>{
  button.insertAdjacentHTML('afterbegin',icon(i?'sun':'sunset'))
@@ -196,7 +325,8 @@ buttons.forEach((button,i)=>{
   document.querySelector('h2').innerHTML=(i?'A coastal morning':'Arrival & sunset')+icon('wave')
   document.querySelector('#plan').innerHTML=days[i].map(([symbol,time,title,place,note,maps=[]],order)=>
    `<details style="--order:${order}"><summary><i>${icon(symbol)}</i><time>${time}</time><strong>${title}</strong><span>${place}</span>${icon('down')}</summary>
-   <article><p>${note}</p>${maps.map(name=>`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name+', Port Dickson, Malaysia')}">${icon('pin')}${name}${icon('directions')}</a>`).join('')}</article></details>`).join('')
+   <div class="panel"><article><p>${note}</p>${maps.map(name=>`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name+', Port Dickson, Malaysia')}">${icon('pin')}${name}${icon('directions')}</a><div data-place="${name}"></div>`).join('')}</article></div></details>`).join('')
+  document.querySelectorAll('#plan details').forEach(setupStop)
  }
 })
 buttons[0].click()
