@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 231 440 52">
+<defs> <g id="gleam" stroke="currentColor" stroke-linecap="round" fill="none">
+  <path stroke-width="2" d="M-19 0h42M-27 5h19m7 0h13m-25 6h33M-4 17h18m-27 8H4m4 0h6M-7 32H6M0 40h6"/>
+  <path d="M-29 11h9m35 6h13m-3-12h9m-60 17h7m31 15h6m-33 7h10"/>
+ </g>
+</defs><path stroke="#9edaf3" opacity=".55" stroke-linecap="round" d="M0 244h40m-19 8h9m70-11h40m-35 20h13m-106 9h60m215-34h25m67 9h34m-27 13h54m-98 12h23"/>
+<use href="#gleam" x="74" y="236" color="#ffabc6"/><use href="#gleam" x="359" y="234" color="#ffdd82"/>
+</svg>

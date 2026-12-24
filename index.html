@@ -78,7 +78,7 @@ h1 svg{display:block;width:5.96em;height:1.42em;margin:auto;fill:currentColor;st
 h1 text{font:100px Pacifico,cursive}
 @media (prefers-reduced-motion:no-preference){
  /* Trace the Pacifico pen strokes once, then leave the full text unmasked. */
- h1 text{animation:trace 2.65s step-end}
+ h1 svg:first-child text{animation:trace 2.65s step-end}
  #ink path{stroke-dasharray:1 1;animation:write var(--speed) linear var(--start) both}
 }
 @keyframes trace{from{mask:url(#ink)}to{mask:none}}
@@ -104,33 +104,69 @@ html:has(#viewer[open]){overflow:hidden}
 }
 html.night{--ocean:#10183e}
 .midnight{position:absolute;inset:0;background:#10183e;z-index:-1;pointer-events:none;opacity:0}
-.midnight:before{content:"";position:absolute;bottom:0;left:0;width:100%;height:min(85.23vw,475px);background:url(midnight.svg) center/100% 100%}
+.midnight:before{content:"";position:absolute;bottom:0;left:0;width:100%;height:min(85.23vw,475px);background:url(midnight.svg?v=2) center/100% 100%}
 .show{position:absolute;width:min(100%,557.33px);aspect-ratio:440/375;bottom:0;left:50%;transform:translateX(-50%)}
-.burst{position:absolute;aspect-ratio:1;width:29%;left:0;top:33%;background:radial-gradient(#fffacf 12%,#ff9fc1 55%);-webkit-mask:url(fireworks.svg) center/contain no-repeat;mask:url(fireworks.svg) center/contain no-repeat}
-.burst:nth-child(2){left:70%;width:29%;top:32%;background:radial-gradient(#fff,#ffcf55 60%)}
-.burst:nth-child(3){left:42%;width:16%;top:42%;background:radial-gradient(white,#73ffec 60%)}
-.greeting{position:absolute;inset:0;display:grid;place-items:center;opacity:0;font:400 min(10.4vw,58px)/1.3 Pacifico,cursive;color:#ffeb00;text-shadow:0 3px #533370}
+.waterlight{position:absolute;inset:61.6% 0 auto;height:13.87%;background:url(reflections.svg) center/contain no-repeat}
+.watcher{position:absolute;top:52%;height:33.333%;transform-origin:50% 94%;background:center/contain no-repeat}
+.dog{left:22.727%;width:30%;background-image:url(penny.svg)}
+.cat{left:47.727%;width:35.91%;background-image:url(jiayi.svg)}
+.burst{position:absolute;aspect-ratio:1;width:24%;left:1%;top:36%;--delay:-1.6s;--spark:#ff80bc}
+.burst:nth-child(3){left:75%;top:36%;--delay:-4.8s;--spark:#ffbe59}
+.burst:nth-child(4){left:43%;width:14%;top:42%;--delay:-3.2s;--spark:#85faff}
+.burst:before,.burst:after{content:"";position:absolute}
+.burst:before{bottom:50%;left:50%;width:2px;height:30%;border-radius:50%;background:linear-gradient(white,var(--spark),transparent);opacity:0}
+.burst:after{inset:0;background:radial-gradient(white 5%,var(--spark) 48%,white 69%);-webkit-mask:url(fireworks.svg?v=2) center/contain no-repeat;mask:url(fireworks.svg?v=2) center/contain no-repeat}
+h1 .greeting{position:absolute;inset:0;opacity:0;width:6.35em;height:auto;color:#ff94cf;filter:drop-shadow(0 3px #692a68)}
 .night .midnight,.night .greeting{opacity:1}
-.night h1 svg{opacity:0}
+.night h1 svg:first-child{opacity:0}
 .night .friend{top:54%;width:23%;height:30%}
 .night .penny{left:27%}
 .night .jiayi{right:27%}
 .night .friend span{top:74%}
+section{isolation:isolate}
+section:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:linear-gradient(#242651,#131936 420px);opacity:0}
+.night section{color:#f8f5ff}
+.night section:before{opacity:1}
+.night nav{background:#101733}
+.night nav button{color:#cbc9ed}
+.night nav:before{background:#ffacd6;box-shadow:none}
+.night nav button[aria-pressed=true]{color:#391d48}
+.night section :is(span,p,footer,.credit){color:#c5cbe7}
+.night section :is(time,h2 svg){color:#ffacd6}
+.night summary>svg,.night article a{color:#a8dffc}
+.night details i{background:#373966;color:#ffb5db}
+.night details[open] i{background:#543a68}
+.night details+details{border-color:#373d65}
+.night details:before{border-color:#716e9a}
 @media (prefers-reduced-motion:no-preference){
+ section:before{transition:opacity .25s ease}
  .midnight{transition:opacity .55s ease}
- .greeting,h1 svg{transition:opacity .22s ease}
+ h1 svg{transition:opacity .22s ease}
  .night .greeting,html:not(.night) h1 svg{transition-delay:.22s}
- .burst{animation:firework 4.5s ease-out -1s infinite paused}
- .burst:nth-child(2){animation-delay:-4s}
- .burst:nth-child(3){animation-delay:-2.5s}
- .night .playing .burst{animation-play-state:running}
+ .night .greeting text{animation:lettering 3.08s step-end}
+ .night #script path{stroke-dasharray:1 1;animation:write var(--speed) linear var(--start) both}
+ .night .watcher{animation:sway 2.5s ease-in-out infinite alternate}
+ .night .cat{animation-duration:2.9s;animation-delay:-1.5s}
+ .night .waterlight{animation:shimmer 1.8s ease-in-out infinite alternate}
+ .night .burst:before{animation:launch 4.8s var(--delay) infinite}
+ .night .burst:after{animation:bloom 4.8s var(--delay) infinite}
+ .night .midnight:not(.playing) :is(.watcher,.waterlight),
+ .night .midnight:not(.playing) .burst:before,.night .midnight:not(.playing) .burst:after{animation-play-state:paused}
 }
-@keyframes firework{
- 0%{opacity:0;transform:translateY(8%) scale(.06)}
- 7%{opacity:1}
- 23%{opacity:1;transform:scale(.95)}
- 42%{opacity:.65}
- 60%,100%{opacity:0;transform:translateY(10%) scale(1.12)}
+@keyframes lettering{from{mask:url(#script)}to{mask:none}}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes shimmer{from{opacity:.55;transform:translate(-5px,2px) scaleX(.97)}to{opacity:1;transform:translate(5px,-2px) scaleX(1.03)}}
+@keyframes launch{
+ 0%{transform:translateY(130%);opacity:0}
+ 5%{opacity:1}
+ 13%,100%{transform:translateY(0);opacity:0}
+}
+@keyframes bloom{
+ 0%,11%{transform:scale(.02);opacity:0}
+ 14%{opacity:1}
+ 30%{transform:scale(.9);opacity:1}
+ 45%{opacity:.76}
+ 60%,100%{transform:translateY(9%) scale(1.08);opacity:0}
 }
 </style>
 </head>
@@ -139,7 +175,11 @@ html.night{--ocean:#10183e}
 <header>
 <object data="summer.svg?v=7" type="image/svg+xml" tabindex="-1" aria-hidden="true"></object>
 <div class="midnight" aria-hidden="true">
- <div class="show"><div class="burst"></div><div class="burst"></div><div class="burst"></div></div>
+ <div class="show">
+  <div class="waterlight"></div>
+  <div class="burst"></div><div class="burst"></div><div class="burst"></div>
+  <div class="watcher dog"></div><div class="watcher cat"></div>
+ </div>
 </div>
 <div class="friends">
  <button class="friend penny" data-animal="penny" aria-label="Play with Penny the dog"><span>Penny</span></button>
@@ -165,7 +205,28 @@ html.night{--ocean:#10183e}
  </mask>
  <text x="10" y="100">Port Dickson</text>
 </svg>
-<span class="greeting" aria-hidden="true">Happy New Year!</span></h1><div class="duration">31 December 2026 – 1 January 2027</div></header>
+<svg class="greeting" viewBox="0 0 800 155" aria-hidden="true">
+ <mask id="script" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="155">
+  <g fill="none" stroke="white" stroke-width="21" stroke-linecap="round" stroke-linejoin="round">
+   <path pathLength="1" style="--start:220ms;--speed:210ms" d="M13 36Q55 -17 38 60L30 98M21 62Q40 65 75 59"/>
+   <path pathLength="1" style="--start:425ms;--speed:210ms" d="M75 59Q90 0 99 29Q101 52 72 58Q66 114 107 87"/>
+   <path pathLength="1" style="--start:630ms;--speed:150ms" d="M127 59C103 50 96 99 116 94L126 68Q124 112 156 80"/>
+   <path pathLength="1" style="--start:775ms;--speed:210ms" d="M157 55C159 90 124 166 145 134C158 119 155 69 170 61C192 44 184 108 161 92Q177 101 203 80"/>
+   <path pathLength="1" style="--start:980ms;--speed:210ms" d="M205 55C207 90 172 166 193 134C206 119 203 69 218 61C240 44 232 108 209 92Q225 101 253 80"/>
+   <path pathLength="1" style="--start:1185ms;--speed:230ms" d="M256 55Q242 116 265 88L279 55Q272 129 251 134Q234 129 273 99"/>
+   <path pathLength="1" style="--start:1460ms;--speed:270ms" d="M316 37Q348 -4 342 44L334 97Q351 2 383 25C401 41 351 118 412 87"/>
+   <path pathLength="1" style="--start:1720ms;--speed:150ms" d="M410 81C459 72 419 34 411 79Q403 110 452 85"/>
+   <path pathLength="1" style="--start:1865ms;--speed:170ms" d="M451 55L454 96L477 55Q473 140 505 55"/>
+   <path pathLength="1" style="--start:2090ms;--speed:305ms" d="M538 35C592 -17 531 93 579 84Q601 81 610 19L598 101C590 149 546 126 569 104Q584 90 633 82"/>
+   <path pathLength="1" style="--start:2390ms;--speed:150ms" d="M630 81C679 72 639 34 631 79Q623 110 670 85"/>
+   <path pathLength="1" style="--start:2535ms;--speed:145ms" d="M688 59C666 51 658 99 677 94L693 62Q685 115 715 81"/>
+   <path pathLength="1" style="--start:2675ms;--speed:140ms" d="M719 55L715 97Q737 34 744 77"/>
+   <path pathLength="1" style="--start:2840ms;--speed:120ms" d="M784 17L770 73"/>
+   <path pathLength="1" style="--start:2970ms;--speed:55ms" d="M765 91l2-1"/>
+  </g>
+ </mask>
+ <text x="10" y="100">Happy New Year!</text>
+</svg></h1><div class="duration">31 December 2026 – 1 January 2027</div></header>
 <section>
 <nav aria-label="Itinerary day"><button>Day 1 <b>31 Dec</b></button><button>Day 2 <b>1 Jan</b></button></nav>
 <h2></h2>
@@ -179,8 +240,6 @@ html.night{--ocean:#10183e}
 </dialog>
 <script>
 const midnight=document.querySelector('.midnight')
-const dates=document.querySelector('.duration')
-const tripDates=dates.textContent
 let night=false
 const beach=document.querySelector('header object')
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
@@ -391,7 +450,6 @@ buttons.forEach((button,i)=>{
   if(button.getAttribute('aria-pressed')==='true') return
   if(document.querySelector('details')) pauseBeach(560)
   night=i===1
-  dates.textContent=night?'1 January 2027':tripDates
   document.documentElement.classList.toggle('night',night)
   document.querySelector('meta[name="theme-color"]').content=night?'#10183e':'#087495'
   document.querySelector('h1').setAttribute('aria-label',night?'Happy New Year!':'Port Dickson')
