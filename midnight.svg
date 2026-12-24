@@ -2,13 +2,13 @@
 <svg viewBox="0 0 440 375" overflow="visible">
 <defs>
  <linearGradient id="sky" x2="0" y2="1">
-  <stop stop-color="#10183e"/><stop offset=".57" stop-color="#293674"/><stop offset=".88" stop-color="#8452a6"/><stop offset="1" stop-color="#ff9496"/>
+  <stop stop-color="#195780"/><stop offset=".57" stop-color="#2778a8"/><stop offset=".88" stop-color="#76c7df"/><stop offset="1" stop-color="#ffc59e"/>
  </linearGradient>
  <linearGradient id="water" x2="0" y2="1">
-  <stop stop-color="#314883"/><stop offset="1" stop-color="#4999b0"/>
+  <stop stop-color="#257fab"/><stop offset="1" stop-color="#59c6cb"/>
  </linearGradient>
  <linearGradient id="sand" x2="0" y2="1">
-  <stop stop-color="#ffcf99"/><stop offset="1" stop-color="#c58089"/>
+  <stop stop-color="#ffcf99"/><stop offset="1" stop-color="#eba77c"/>
  </linearGradient>
  <path id="star" fill="#fff5b4" d="M0-6Q1-1 5 0Q1 1 0 6Q-1 1-5 0Q-1-1 0-6"/>
  <pattern id="skyline" width="173" height="125" patternUnits="userSpaceOnUse">
@@ -21,11 +21,11 @@
 <path fill="url(#sky)" d="M-4000 0H4000V230H-4000Z"/>
 <path fill="url(#skyline)" d="M-4000 0H4000V225H-4000Z"/>
 <use href="#star" x="61" y="32"/><use href="#star" x="388" y="52"/><use href="#star" x="172" y="175"/><use href="#star" x="20" y="124"/><use href="#star" x="288" y="154"/>
-<path fill="#302e62" d="M-4000 202H-70Q-6 196 36 211T143 221L243 227Q315 217 346 219T412 205T495 207H4000V232H-4000Z"/>
-<path fill="#1d2451" d="M-4000 214H-40L10 213 46 222 86 220 123 227 300 229 346 223 379 224 430 213 452 214H4000V232H-4000Z"/>
+<path fill="#4885a4" d="M-4000 202H-70Q-6 196 36 211T143 221L243 227Q315 217 346 219T412 205T495 207H4000V232H-4000Z"/>
+<path fill="#235979" d="M-4000 214H-40L10 213 46 222 86 220 123 227 300 229 346 223 379 224 430 213 452 214H4000V232H-4000Z"/>
 <path fill="url(#lights)" d="M-4000 225H4000V231H-4000Z"/>
 <path fill="url(#water)" d="M-4000 231H4000V292H-4000Z"/>
 <path fill="url(#sand)" stroke="#ffedc5" stroke-width="4" d="M-4000 280H-30Q30 269 93 280T230 280T362 278T482 281H4000V400H-4000Z"/>
 <g fill="#b76f79" opacity=".7"><ellipse cx="62" cy="309" rx="4" ry="2"/><circle cx="75" cy="313" r="2"/><ellipse cx="404" cy="291" rx="5" ry="2"/><circle cx="389" cy="295" r="2"/><ellipse cx="350" cy="325" rx="5" ry="2"/></g>
-<ellipse fill="#794c73" opacity=".52" cx="223" cy="313" rx="118" ry="13"/>
+<ellipse fill="#ae776b" opacity=".52" cx="223" cy="313" rx="118" ry="13"/>
 </svg></svg>

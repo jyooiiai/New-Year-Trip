@@ -102,21 +102,17 @@ html:has(#viewer[open]){overflow:hidden}
  .photo-frame>div{overflow:hidden}
  #viewer[open] img{animation:rise .25s ease-out}
 }
-html.night{--ocean:#10183e}
-.midnight{position:absolute;inset:0;background:#10183e;z-index:-1;pointer-events:none;opacity:0}
-.midnight:before{content:"";position:absolute;bottom:0;left:0;width:100%;height:min(85.23vw,475px);background:url(midnight.svg?v=2) center/100% 100%}
+html.night{--ocean:#195780}
+.midnight{position:absolute;inset:0;background:#195780;z-index:-1;pointer-events:none;opacity:0}
+.midnight:before{content:"";position:absolute;bottom:0;left:0;width:100%;height:min(85.23vw,475px);background:url(midnight.svg?v=3) center/100% 100%}
 .show{position:absolute;width:min(100%,557.33px);aspect-ratio:440/375;bottom:0;left:50%;transform:translateX(-50%)}
 .waterlight{position:absolute;inset:61.6% 0 auto;height:13.87%;background:url(reflections.svg) center/contain no-repeat}
 .watcher{position:absolute;top:52%;height:33.333%;transform-origin:50% 94%;background:center/contain no-repeat}
 .dog{left:22.727%;width:30%;background-image:url(penny.svg)}
 .cat{left:47.727%;width:35.91%;background-image:url(jiayi.svg)}
-.burst{position:absolute;aspect-ratio:1;width:24%;left:1%;top:36%;--delay:-1.6s;--spark:#ff80bc}
-.burst:nth-child(3){left:75%;top:36%;--delay:-4.8s;--spark:#ffbe59}
-.burst:nth-child(4){left:43%;width:14%;top:42%;--delay:-3.2s;--spark:#85faff}
-.burst:before,.burst:after{content:"";position:absolute}
-.burst:before{bottom:50%;left:50%;width:2px;height:30%;border-radius:50%;background:linear-gradient(white,var(--spark),transparent);opacity:0}
-.burst:after{inset:0;background:radial-gradient(white 5%,var(--spark) 48%,white 69%);-webkit-mask:url(fireworks.svg?v=2) center/contain no-repeat;mask:url(fireworks.svg?v=2) center/contain no-repeat}
-h1 .greeting{position:absolute;inset:0;opacity:0;width:6.35em;height:auto;color:#ff94cf;filter:drop-shadow(0 3px #692a68)}
+.burst{position:absolute;aspect-ratio:1;width:20%;left:2%;top:37%;background:#ffe9a1;--delay:-1.2s;-webkit-mask:url(fireworks.svg?v=3) center/contain no-repeat;mask:url(fireworks.svg?v=3) center/contain no-repeat}
+.burst+.burst{left:77%;top:38%;width:18%;background:#fff1f6;--delay:-3.6s}
+h1 .greeting{position:absolute;inset:0;opacity:0;width:6.35em;height:auto;color:#ffb2d3;filter:drop-shadow(0 3px #15537c)}
 .night .midnight,.night .greeting{opacity:1}
 .night h1 svg:first-child{opacity:0}
 .night .friend{top:54%;width:23%;height:30%}
@@ -124,20 +120,15 @@ h1 .greeting{position:absolute;inset:0;opacity:0;width:6.35em;height:auto;color:
 .night .jiayi{right:27%}
 .night .friend span{top:74%}
 section{isolation:isolate}
-section:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:linear-gradient(#242651,#131936 420px);opacity:0}
-.night section{color:#f8f5ff}
+section:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:linear-gradient(#d9f2ff,#f7fcff 340px);opacity:0}
 .night section:before{opacity:1}
-.night nav{background:#101733}
-.night nav button{color:#cbc9ed}
-.night nav:before{background:#ffacd6;box-shadow:none}
-.night nav button[aria-pressed=true]{color:#391d48}
-.night section :is(span,p,footer,.credit){color:#c5cbe7}
-.night section :is(time,h2 svg){color:#ffacd6}
-.night summary>svg,.night article a{color:#a8dffc}
-.night details i{background:#373966;color:#ffb5db}
-.night details[open] i{background:#543a68}
-.night details+details{border-color:#373d65}
-.night details:before{border-color:#716e9a}
+.night nav:before{background:#ffccde;box-shadow:none}
+.night nav button[aria-pressed=true]{color:#263f5d}
+.night section time{color:#16668a}
+.night h2 svg{color:#e585a7}
+.night details i{background:#d9effd;color:#216e97}
+.night details[open] i{background:#bee5fb}
+.night details:before{border-color:#9acfe7}
 @media (prefers-reduced-motion:no-preference){
  section:before{transition:opacity .25s ease}
  .midnight{transition:opacity .55s ease}
@@ -148,25 +139,17 @@ section:before{content:"";position:absolute;inset:0;border-radius:inherit;z-inde
  .night .watcher{animation:sway 2.5s ease-in-out infinite alternate}
  .night .cat{animation-duration:2.9s;animation-delay:-1.5s}
  .night .waterlight{animation:shimmer 1.8s ease-in-out infinite alternate}
- .night .burst:before{animation:launch 4.8s var(--delay) infinite}
- .night .burst:after{animation:bloom 4.8s var(--delay) infinite}
- .night .midnight:not(.playing) :is(.watcher,.waterlight),
- .night .midnight:not(.playing) .burst:before,.night .midnight:not(.playing) .burst:after{animation-play-state:paused}
+ .night .burst{animation:bloom 4.8s var(--delay) infinite}
+ .night .midnight:not(.playing) :is(.watcher,.waterlight,.burst){animation-play-state:paused}
 }
 @keyframes lettering{from{mask:url(#script)}to{mask:none}}
 @keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 @keyframes shimmer{from{opacity:.55;transform:translate(-5px,2px) scaleX(.97)}to{opacity:1;transform:translate(5px,-2px) scaleX(1.03)}}
-@keyframes launch{
- 0%{transform:translateY(130%);opacity:0}
- 5%{opacity:1}
- 13%,100%{transform:translateY(0);opacity:0}
-}
 @keyframes bloom{
- 0%,11%{transform:scale(.02);opacity:0}
- 14%{opacity:1}
- 30%{transform:scale(.9);opacity:1}
- 45%{opacity:.76}
- 60%,100%{transform:translateY(9%) scale(1.08);opacity:0}
+ 0%{opacity:0;transform:scale(.15)}
+ 10%{opacity:1}
+ 24%{opacity:1;transform:scale(.96)}
+ 52%,100%{opacity:0;transform:scale(1.1)}
 }
 </style>
 </head>
@@ -177,7 +160,7 @@ section:before{content:"";position:absolute;inset:0;border-radius:inherit;z-inde
 <div class="midnight" aria-hidden="true">
  <div class="show">
   <div class="waterlight"></div>
-  <div class="burst"></div><div class="burst"></div><div class="burst"></div>
+  <div class="burst"></div><div class="burst"></div>
   <div class="watcher dog"></div><div class="watcher cat"></div>
  </div>
 </div>
@@ -451,7 +434,7 @@ buttons.forEach((button,i)=>{
   if(document.querySelector('details')) pauseBeach(560)
   night=i===1
   document.documentElement.classList.toggle('night',night)
-  document.querySelector('meta[name="theme-color"]').content=night?'#10183e':'#087495'
+  document.querySelector('meta[name="theme-color"]').content=night?'#195780':'#087495'
   document.querySelector('h1').setAttribute('aria-label',night?'Happy New Year!':'Port Dickson')
   syncBeach()
   document.querySelector('nav').classList.toggle('second',i===1)
