@@ -108,7 +108,11 @@ html.night{--ocean:#102e58}
 .dog{left:22.727%;width:30%;background-image:url(penny.svg)}
 .cat{left:47.727%;width:35.91%;background-image:url(jiayi.svg)}
 .burst{position:absolute;aspect-ratio:1;width:20%;left:2%;top:37%;background:#ffdf74;--delay:-1.2s;-webkit-mask:url(fireworks.svg?v=3) center/contain no-repeat;mask:url(fireworks.svg?v=3) center/contain no-repeat}
-.burst+.burst{left:77%;top:38%;width:18%;background:#ffbfdf;--delay:-3.6s}
+.burst.right{left:77%;top:38%;width:18%;background:#ffbfdf;--delay:-3.6s}
+.burst.sky-left{left:0;top:6%;width:17%;background:#ffbadabb;--delay:-2s}
+.burst.sky-right{left:82%;top:3%;width:18%;background:#ffdf74c9;--delay:-.4s}
+.burst.sky-gold{left:25%;top:12%;width:23%;background:#ffdf746b;--delay:-4.4s}
+.burst.sky-blue{left:58%;top:16%;width:21%;background:#94efff80;--delay:-2.8s}
 h1 .greeting{position:absolute;inset:0;opacity:0;width:6.35em;height:auto;color:#f6a5c1;filter:drop-shadow(0 3px #132b55)}
 .night .midnight,.night .greeting{opacity:1}
 .night h1 svg:first-child{opacity:0}
@@ -207,7 +211,9 @@ html:has(.sheet[open]){overflow:hidden}
 <div class="midnight" aria-hidden="true">
  <div class="show">
   <div class="waterlight"></div>
-  <div class="burst"></div><div class="burst"></div>
+  <div class="burst"></div><div class="burst right"></div>
+  <div class="burst sky-left"></div><div class="burst sky-right"></div>
+  <div class="burst sky-gold"></div><div class="burst sky-blue"></div>
   <div class="watcher dog"></div><div class="watcher cat"></div>
  </div>
 </div>
