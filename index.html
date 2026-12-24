@@ -10,9 +10,10 @@
 <link rel="preload" href="fonts/pacifico.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#fffdf7;color:#204d69;font:15px Arial,sans-serif}
+html{--ocean:#087495;background:var(--ocean)}
+body{margin:0;background:var(--ocean);color:#204d69;font:15px Arial,sans-serif}
 main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
-header{height:calc(min(85.23vw,475px) + env(safe-area-inset-top));flex:none;position:relative;isolation:isolate;overflow:hidden;background:#087495;color:white;text-align:center;padding-top:calc(min(6vw,38px) + env(safe-area-inset-top));text-shadow:0 2px 8px #00325280}
+header{height:calc(min(85.23vw,475px) + env(safe-area-inset-top));flex:none;position:relative;isolation:isolate;overflow:hidden;background:var(--ocean);color:white;text-align:center;padding-top:calc(min(6vw,38px) + env(safe-area-inset-top));text-shadow:0 2px 8px #00325280}
 header object{pointer-events:none;position:absolute;bottom:0;left:0;width:100%;height:min(85.23vw,475px);z-index:-2}
 small{font-size:clamp(10px,2.65vw,14px);letter-spacing:.22em;font-weight:bold}
 small:before,small:after{content:'✦';margin:0 10px}
