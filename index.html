@@ -12,8 +12,8 @@
 <style>
 *{box-sizing:border-box}
 html{--ocean:#087495;--paper:#fff3d4;--end:#fffdf7;--edge:var(--ocean);background:var(--edge)}
-html.reading{--edge:var(--paper)}
-body{margin:0;background:var(--end);color:#204d69;font:15px Arial,sans-serif}
+html.scrolled{--edge:var(--paper)}
+body{margin:0;background:linear-gradient(var(--edge) 0 50%,var(--end) 50%);color:#204d69;font:15px Arial,sans-serif}
 main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 header{height:calc(min(85.23vw,475px) + env(safe-area-inset-top));flex:none;position:relative;isolation:isolate;overflow:hidden;background:var(--ocean);color:white;text-align:center;padding-top:calc(min(6vw,38px) + env(safe-area-inset-top));text-shadow:0 2px 8px #00325280}
 /* Keep the water texture separate from the moving foreground. */
@@ -449,9 +449,11 @@ const themeColor=document.querySelector('meta[name="theme-color"]')
 const itinerary=document.querySelector('section')
 let readingAt=Infinity
 function syncEdges(force=false){
- const reading=scrollY>=readingAt
- if(!force && reading===page.classList.contains('reading')) return
- page.classList.toggle('reading',reading)
+ // Short itineraries may never scroll far enough for the day tabs to stick.
+ const scrolled=scrollY>0
+ page.classList.toggle('reading',scrollY>=readingAt)
+ if(!force && scrolled===page.classList.contains('scrolled')) return
+ page.classList.toggle('scrolled',scrolled)
  themeColor.content=getComputedStyle(page).getPropertyValue('--edge').trim()
 }
 function measureEdges(){
@@ -462,6 +464,7 @@ function measureEdges(){
 }
 new ResizeObserver(measureEdges).observe(document.querySelector('header'))
 window.addEventListener('resize',measureEdges)
+window.addEventListener('pageshow',measureEdges)
 window.addEventListener('scroll',()=>{
  syncEdges()
  pauseBeach(180)
