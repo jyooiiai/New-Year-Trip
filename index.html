@@ -12,11 +12,11 @@
 <style>
 *{box-sizing:border-box}
 html{--ocean:#087495;--paper:#fff3d4;background-color:var(--ocean)}
-/* Keep the status area outside the scrollport, even with a collapsed browser toolbar. */
+/* The top inset scrolls away with the illustration. */
 html,body{overflow:hidden;overscroll-behavior:none}
 body{margin:0;background-color:var(--ocean);color:#204d69;font:15px Arial,sans-serif}
-main{display:flex;flex-direction:column;position:fixed;inset:max(4px,env(safe-area-inset-top,0px)) 0 0;overflow-y:auto;overscroll-behavior-y:contain}
-header{height:min(85.23vw,475px);flex:none;position:relative;isolation:isolate;overflow:hidden;background:var(--ocean);color:white;text-align:center;padding-top:min(6vw,38px);text-shadow:0 2px 8px #00325280}
+main{display:flex;flex-direction:column;position:fixed;inset:0;overflow-y:auto;overscroll-behavior-y:contain}
+header{margin-top:env(safe-area-inset-top,0px);height:min(85.23vw,475px);flex:none;position:relative;isolation:isolate;overflow:hidden;background:var(--ocean);color:white;text-align:center;padding-top:min(6vw,38px);text-shadow:0 2px 8px #00325280}
 /* Keep the water texture separate from the moving foreground. */
 header:before,header:after,header object{pointer-events:none;position:absolute;bottom:0;left:0;width:100%;height:min(85.23vw,475px);z-index:-2}
 header:before{content:"";background:linear-gradient(#087495,#0c85a6 40%,#32c6cb 65%,#98efda 90%);z-index:-4}
@@ -156,11 +156,11 @@ section:before{content:"";position:absolute;inset:0;border-radius:inherit;z-inde
  24%{opacity:1;transform:scale(.96)}
  52%,100%{opacity:0;transform:scale(1.1)}
 }
-main{scroll-padding-block:80px calc(92px + env(safe-area-inset-bottom))}
+main{scroll-padding-block:calc(80px + env(safe-area-inset-top,0px)) calc(92px + env(safe-area-inset-bottom))}
 @media(min-height:520px){
- .day-bar{position:sticky;top:8px;z-index:2}
+ .day-bar{position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:2}
  .reading .day-bar:before{
-  content:"";position:absolute;top:-21px;bottom:-15px;
+  content:"";position:absolute;top:calc(-21px - env(safe-area-inset-top,0px));bottom:-15px;
   left:50%;width:100vw;transform:translateX(-50%);pointer-events:none;
   background:linear-gradient(var(--paper) calc(100% - 16px),transparent)
  }
@@ -448,17 +448,22 @@ const page=document.documentElement
 const themeColor=document.querySelector('meta[name="theme-color"]')
 const itinerary=document.querySelector('section')
 function syncTheme(){
- themeColor.content=getComputedStyle(page).getPropertyValue('--ocean').trim()
+ const color=page.classList.contains('reading')?'--paper':'--ocean'
+ themeColor.content=getComputedStyle(page).getPropertyValue(color).trim()
 }
 let readingAt=Infinity
 function syncStickyBar(){
- page.classList.toggle('reading',scroller.scrollTop>=readingAt)
+ const reading=scroller.scrollTop>=readingAt
+ if(page.classList.contains('reading')===reading) return
+ page.classList.toggle('reading',reading)
+ syncTheme()
 }
 function measureEdges(){
- readingAt=itinerary.offsetTop-8
+ readingAt=itinerary.offsetTop-parseFloat(getComputedStyle(document.querySelector("header")).marginTop)-8
  syncStickyBar()
 }
 new ResizeObserver(measureEdges).observe(document.querySelector('header'))
+window.addEventListener('resize',measureEdges)
 window.addEventListener('pageshow',()=>{
  measureEdges()
  syncTheme()
