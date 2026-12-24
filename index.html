@@ -54,13 +54,11 @@ a svg{width:17px}
 article{padding-bottom:14px}
 nav.second:before{transform:translateX(100%)}
 button,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-details[open] i{background:#94e8dd;color:#12638f}
 @media (prefers-reduced-motion:no-preference){
  nav:before{transition:transform .4s cubic-bezier(.25,1.35,.4,1)}
  button,summary,a{transition:transform .18s,color .2s}
  button:active,a:active{transform:scale(.965)}
  summary>svg{transition:transform .3s}
- i{transition:background .3s}
  button[aria-pressed=true] svg{animation:bob .5s}
  .switching details{animation:rise .36s backwards;animation-delay:calc(var(--order) * 45ms)}
  .switching h2 svg{animation:bob .55s}
@@ -129,7 +127,6 @@ section:before{content:"";position:absolute;inset:0;border-radius:inherit;z-inde
 .night section :is(time,a){color:#963557}
 .night h2 svg,.night summary>svg{color:#ad446a}
 .night details i{background:#ffc8da;color:#92294e}
-.night details[open] i{background:#ff9dc5}
 .night details:before{border-color:#e68ca6}
 .night details+details{border-color:#c0607c38}
 .night header{text-shadow:0 1px 4px #102e58}
