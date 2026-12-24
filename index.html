@@ -11,9 +11,9 @@
 <link rel="preload" href="fonts/pacifico.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 *{box-sizing:border-box}
-html{--ocean:#087495;--paper:#fff3d4;--end:#fffdf7;--edge:var(--ocean);background:var(--edge)}
-html.scrolled{--edge:var(--paper)}
-body{margin:0;background:linear-gradient(var(--edge) 0 50%,var(--end) 50%);color:#204d69;font:15px Arial,sans-serif}
+html{--ocean:#087495;--paper:#fff3d4;--end:#fffdf7;background:linear-gradient(var(--ocean) 0 50%,var(--end) 50%) no-repeat var(--end)}
+body:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ocean);pointer-events:none;z-index:4}
+body{margin:0;color:#204d69;font:15px Arial,sans-serif}
 main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 header{height:calc(min(85.23vw,475px) + env(safe-area-inset-top));flex:none;position:relative;isolation:isolate;overflow:hidden;background:var(--ocean);color:white;text-align:center;padding-top:calc(min(6vw,38px) + env(safe-area-inset-top));text-shadow:0 2px 8px #00325280}
 /* Keep the water texture separate from the moving foreground. */
@@ -164,8 +164,9 @@ html{scroll-padding-block:calc(80px + env(safe-area-inset-top)) calc(92px + env(
   background:linear-gradient(var(--paper) calc(100% - 16px),transparent)
  }
 }
-.prep,.sheet{background:#fffdf7}
+.sheet{background:#fffdf7}
 .prep{
+ background:var(--end);
  position:fixed;inset:auto 0 0;z-index:3;display:flex;align-items:center;justify-content:center;
  box-shadow:0 -4px 20px #153e5812;border-top:1px solid #204d691a;
  padding:9px max(2vw,env(safe-area-inset-left),env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom));
@@ -447,25 +448,20 @@ const page=document.documentElement
 const themeColor=document.querySelector('meta[name="theme-color"]')
 const itinerary=document.querySelector('section')
 let readingAt=Infinity
-function syncEdges(force=false){
- // Short itineraries may never scroll far enough for the day tabs to stick.
- const scrolled=scrollY>0
+function syncStickyBar(){
  page.classList.toggle('reading',scrollY>=readingAt)
- if(!force && scrolled===page.classList.contains('scrolled')) return
- page.classList.toggle('scrolled',scrolled)
- themeColor.content=getComputedStyle(page).getPropertyValue('--edge').trim()
 }
 function measureEdges(){
  const bar=document.querySelector('.day-bar')
  const inset=parseFloat(getComputedStyle(bar).top)||0
  readingAt=itinerary.getBoundingClientRect().top+scrollY-inset
- syncEdges()
+ syncStickyBar()
 }
 new ResizeObserver(measureEdges).observe(document.querySelector('header'))
 window.addEventListener('resize',measureEdges)
 window.addEventListener('pageshow',measureEdges)
 window.addEventListener('scroll',()=>{
- syncEdges()
+ syncStickyBar()
  pauseBeach(180)
 },{passive:true})
 const large=viewer.querySelector('img')
@@ -598,7 +594,7 @@ buttons.forEach((button,i)=>{
   if(button.getAttribute('aria-pressed')==='true') return
   night=i===1
   document.documentElement.classList.toggle('night',night)
-  syncEdges(true)
+  themeColor.content=getComputedStyle(page).getPropertyValue('--ocean').trim()
   document.querySelector('h1').setAttribute('aria-label',night?'Happy New Year!':'Port Dickson')
   syncBeach()
   document.querySelector('nav').classList.toggle('second',i===1)
