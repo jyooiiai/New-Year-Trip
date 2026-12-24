@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -60 120 120">
+<defs>
+ <g id="ray">
+  <path d="M0-9Q-2-20 0-38M0-43v-3M6-14l6-16" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <circle cy="-52" r="1.7" fill="white"/><circle cx="16" cy="-37" r="1.4" fill="white"/>
+ </g>
+ <g id="quarter"><use href="#ray"/><use href="#ray" transform="rotate(22.5) scale(.84)"/><use href="#ray" transform="rotate(45)"/><use href="#ray" transform="rotate(67.5) scale(.84)"/></g>
+</defs>
+<use href="#quarter"/><use href="#quarter" transform="rotate(90)"/><use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270)"/>
+</svg>

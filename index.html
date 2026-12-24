@@ -102,12 +102,45 @@ html:has(#viewer[open]){overflow:hidden}
  .photo-frame>div{overflow:hidden}
  #viewer[open] img{animation:rise .25s ease-out}
 }
+html.night{--ocean:#10183e}
+.midnight{position:absolute;inset:0;background:#10183e;z-index:-1;pointer-events:none;opacity:0}
+.midnight:before{content:"";position:absolute;bottom:0;left:0;width:100%;height:min(85.23vw,475px);background:url(midnight.svg) center/100% 100%}
+.show{position:absolute;width:min(100%,557.33px);aspect-ratio:440/375;bottom:0;left:50%;transform:translateX(-50%)}
+.burst{position:absolute;aspect-ratio:1;width:29%;left:0;top:33%;background:radial-gradient(#fffacf 12%,#ff9fc1 55%);-webkit-mask:url(fireworks.svg) center/contain no-repeat;mask:url(fireworks.svg) center/contain no-repeat}
+.burst:nth-child(2){left:70%;width:29%;top:32%;background:radial-gradient(#fff,#ffcf55 60%)}
+.burst:nth-child(3){left:42%;width:16%;top:42%;background:radial-gradient(white,#73ffec 60%)}
+.greeting{position:absolute;inset:0;display:grid;place-items:center;opacity:0;font:400 min(10.4vw,58px)/1.3 Pacifico,cursive;color:#ffeb00;text-shadow:0 3px #533370}
+.night .midnight,.night .greeting{opacity:1}
+.night h1 svg{opacity:0}
+.night .friend{top:54%;width:23%;height:30%}
+.night .penny{left:27%}
+.night .jiayi{right:27%}
+.night .friend span{top:74%}
+@media (prefers-reduced-motion:no-preference){
+ .midnight{transition:opacity .55s ease}
+ .greeting,h1 svg{transition:opacity .22s ease}
+ .night .greeting,html:not(.night) h1 svg{transition-delay:.22s}
+ .burst{animation:firework 4.5s ease-out -1s infinite paused}
+ .burst:nth-child(2){animation-delay:-4s}
+ .burst:nth-child(3){animation-delay:-2.5s}
+ .night .playing .burst{animation-play-state:running}
+}
+@keyframes firework{
+ 0%{opacity:0;transform:translateY(8%) scale(.06)}
+ 7%{opacity:1}
+ 23%{opacity:1;transform:scale(.95)}
+ 42%{opacity:.65}
+ 60%,100%{opacity:0;transform:translateY(10%) scale(1.12)}
+}
 </style>
 </head>
 <body>
 <main>
 <header>
 <object data="summer.svg?v=7" type="image/svg+xml" tabindex="-1" aria-hidden="true"></object>
+<div class="midnight" aria-hidden="true">
+ <div class="show"><div class="burst"></div><div class="burst"></div><div class="burst"></div></div>
+</div>
 <div class="friends">
  <button class="friend penny" data-animal="penny" aria-label="Play with Penny the dog"><span>Penny</span></button>
  <button class="friend jiayi" data-animal="jiayi" aria-label="Play with Jia Yi the cat"><span>Jia Yi</span></button>
@@ -132,7 +165,7 @@ html:has(#viewer[open]){overflow:hidden}
  </mask>
  <text x="10" y="100">Port Dickson</text>
 </svg>
-</h1><div class="duration">31 December 2026 – 1 January 2027</div></header>
+<span class="greeting" aria-hidden="true">Happy New Year!</span></h1><div class="duration">31 December 2026 – 1 January 2027</div></header>
 <section>
 <nav aria-label="Itinerary day"><button>Day 1 <b>31 Dec</b></button><button>Day 2 <b>1 Jan</b></button></nav>
 <h2></h2>
@@ -145,6 +178,10 @@ html:has(#viewer[open]){overflow:hidden}
  <button autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></svg>Tap to close</button>
 </dialog>
 <script>
+const midnight=document.querySelector('.midnight')
+const dates=document.querySelector('.duration')
+const tripDates=dates.textContent
+let night=false
 const beach=document.querySelector('header object')
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
 document.querySelectorAll('.friend').forEach(button=>{
@@ -157,6 +194,7 @@ document.querySelectorAll('.friend').forEach(button=>{
    {...rest,offset:.12},{...rest,offset:.82},
    {opacity:0,transform:'translateY(4px)'}
   ],1600)
+  if(night) return
   const friend=beach.contentDocument?.getElementById(button.dataset.animal)
   if(!friend) return
   if(reducedMotion.matches) return
@@ -212,7 +250,9 @@ let inView=true
 let motionTimer
 function syncBeach(){
  const root=beach.contentDocument?.documentElement
- root?.classList.toggle('paused',!inView || document.hidden || viewer.open || !!motionTimer)
+ const paused=!inView || document.hidden || viewer.open || !!motionTimer
+ root?.classList.toggle('paused',night || paused)
+ midnight.classList.toggle('playing',night && !paused)
 }
 new IntersectionObserver(([entry])=>{
  inView=entry.isIntersecting
@@ -350,6 +390,12 @@ buttons.forEach((button,i)=>{
  button.onclick=()=>{
   if(button.getAttribute('aria-pressed')==='true') return
   if(document.querySelector('details')) pauseBeach(560)
+  night=i===1
+  dates.textContent=night?'1 January 2027':tripDates
+  document.documentElement.classList.toggle('night',night)
+  document.querySelector('meta[name="theme-color"]').content=night?'#10183e':'#087495'
+  document.querySelector('h1').setAttribute('aria-label',night?'Happy New Year!':'Port Dickson')
+  syncBeach()
   document.querySelector('nav').classList.toggle('second',i===1)
   document.querySelector('section').classList.toggle('switching',!!document.querySelector('details'))
   buttons.forEach(b=>b.setAttribute('aria-pressed',b===button))

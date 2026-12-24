@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+<svg viewBox="0 0 440 375" overflow="visible">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1">
+  <stop stop-color="#10183e"/><stop offset=".57" stop-color="#293674"/><stop offset=".88" stop-color="#8452a6"/><stop offset="1" stop-color="#ff9496"/>
+ </linearGradient>
+ <linearGradient id="water" x2="0" y2="1">
+  <stop stop-color="#314883"/><stop offset="1" stop-color="#4999b0"/>
+ </linearGradient>
+ <linearGradient id="sand" x2="0" y2="1">
+  <stop stop-color="#ffcf99"/><stop offset="1" stop-color="#c58089"/>
+ </linearGradient>
+ <path id="star" fill="#fff5b4" d="M0-6Q1-1 5 0Q1 1 0 6Q-1 1-5 0Q-1-1 0-6"/>
+ <pattern id="skyline" width="173" height="125" patternUnits="userSpaceOnUse">
+  <g fill="#edefff"><circle cx="34" cy="51" r="1.4"/><circle cx="81" cy="15" r="1"/><circle cx="103" cy="63" r=".9"/><circle cx="19" cy="102" r=".8"/><circle cx="140" cy="98" r="1.5"/><circle cx="157" cy="36" r=".9"/></g>
+ </pattern>
+ <g id="gleam" stroke="currentColor" stroke-linecap="round" fill="none">
+  <path stroke-width="2" d="M-19 0h42M-27 5h19m7 0h13m-25 6h33M-4 17h18m-27 8H4m4 0h6M-7 32H6M0 40h6"/>
+  <path d="M-29 11h9m35 6h13m-3-12h9m-60 17h7m31 15h6m-33 7h10"/>
+ </g>
+ <pattern id="lights" width="65" height="9" patternUnits="userSpaceOnUse">
+  <path stroke="#ffcd82" stroke-width="2" d="M1 4h6m2 0h2m9 0h2m8 0h1m8 0h8m6 0h4"/>
+ </pattern>
+</defs>
+<path fill="url(#sky)" d="M-4000 0H4000V230H-4000Z"/>
+<path fill="url(#skyline)" d="M-4000 0H4000V225H-4000Z"/>
+<use href="#star" x="61" y="32"/><use href="#star" x="388" y="52"/><use href="#star" x="172" y="175"/><use href="#star" x="20" y="124"/><use href="#star" x="288" y="154"/>
+<path fill="#302e62" d="M-4000 202H-70Q-6 196 36 211T143 221L243 227Q315 217 346 219T412 205T495 207H4000V232H-4000Z"/>
+<path fill="#1d2451" d="M-4000 214H-40L10 213 46 222 86 220 123 227 300 229 346 223 379 224 430 213 452 214H4000V232H-4000Z"/>
+<path fill="url(#lights)" d="M-4000 225H4000V231H-4000Z"/>
+<path fill="url(#water)" d="M-4000 231H4000V292H-4000Z"/>
+<path stroke="#9edaf3" opacity=".55" stroke-linecap="round" d="M0 244h40m-19 8h9m70-11h40m-35 20h13m-106 9h60m215-34h25m67 9h34m-27 13h54m-98 12h23"/>
+<use href="#gleam" x="74" y="236" color="#ffabc6"/><use href="#gleam" x="359" y="234" color="#ffdd82"/>
+<path fill="url(#sand)" stroke="#ffedc5" stroke-width="4" d="M-4000 280H-30Q30 269 93 280T230 280T362 278T482 281H4000V400H-4000Z"/>
+<g fill="#b76f79" opacity=".7"><ellipse cx="62" cy="309" rx="4" ry="2"/><circle cx="75" cy="313" r="2"/><ellipse cx="404" cy="291" rx="5" ry="2"/><circle cx="389" cy="295" r="2"/><ellipse cx="350" cy="325" rx="5" ry="2"/></g>
+<ellipse fill="#794c73" opacity=".52" cx="223" cy="313" rx="118" ry="13"/>
+<!-- Penny, facing the sea -->
+<g transform="translate(176 263)">
+ <path d="M-26 38Q-65 54-64 25" stroke="#fff5de" stroke-width="15" fill="none" stroke-linecap="round"/>
+ <path fill="#f6edef" d="M-24-8Q-53 50-28 51H26Q54 48 23-9Z"/>
+ <ellipse cy="-21" rx="48" ry="37" fill="#fffdf6"/>
+ <g fill="#eadad4"><ellipse cx="-43" cy="-24" rx="15" ry="28" transform="rotate(25 -43 -24)"/><ellipse cx="43" cy="-24" rx="15" ry="28" transform="rotate(-25 43 -24)"/></g>
+ <g transform="translate(-32 -47) rotate(-20)">
+  <path fill="#ff5d78" d="M0 0Q-21-20-17 0Q-19 18 0 4Q19 18 17-1Q18-19 0 0"/>
+  <circle r="5" fill="#ffa0a9"/>
+ </g>
+</g>
+<!-- Jia Yi, facing the sea -->
+<g transform="translate(265 268)">
+ <path d="M22 36Q62 51 67 25T87 17" stroke="#f79956" stroke-width="14" stroke-linecap="round" fill="none"/>
+ <path d="M76 13Q83 10 87 17" stroke="#ffe1ad" stroke-width="14" stroke-linecap="round" fill="none"/>
+ <path fill="#ffa95c" d="M-23-9Q-47 46-24 46H26Q48 45 22-9Z"/>
+ <path stroke="#dd774d" stroke-width="6" stroke-linecap="round" d="M-31 25l11 3m52-4-11 3m-51 9 7 1m55-2-8 1"/>
+ <path fill="#ffba78" d="M-46-26Q-54-78-22-54Q0-60 22-54Q54-78 46-26C59 26-58 26-46-26"/>
+ <path stroke="#e78a51" stroke-width="6" stroke-linecap="round" d="M-10-52l2 8M0-54v13M10-52l-2 8"/>
+ <g fill="#fffdf1" transform="translate(32 -48)">
+  <circle cy="-8" r="6"/><circle cx="8" cy="-2" r="6"/><circle cx="-8" cy="-2" r="6"/><circle cx="5" cy="7" r="6"/><circle cx="-5" cy="7" r="6"/><circle r="6" fill="#ffcf32"/>
+ </g>
+</g>
+</svg>
+</svg>
