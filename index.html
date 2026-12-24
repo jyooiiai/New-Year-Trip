@@ -112,7 +112,7 @@ h1 text{font:100px Pacifico,cursive}
 </div>
 <main>
 <header>
-<object data="summer.svg?v=3" type="image/svg+xml" tabindex="-1" aria-hidden="true"></object>
+<object data="summer.svg?v=4" type="image/svg+xml" tabindex="-1" aria-hidden="true"></object>
 <div class="friends">
  <button class="friend penny" data-animal="penny" aria-label="Play with Penny the dog"><span>Penny</span></button>
  <button class="friend jiayi" data-animal="jiayi" aria-label="Play with Jia Yi the cat"><span>Jia Yi</span></button>
@@ -150,6 +150,7 @@ const beach=document.querySelector('header object')
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
 document.querySelectorAll('.friend').forEach(button=>{
  const label=button.querySelector('span')
+ let resetFace
  button.onclick=()=>{
   label.getAnimations().forEach(animation=>animation.cancel())
   const rest={opacity:1,transform:'none'}
@@ -158,14 +159,11 @@ document.querySelectorAll('.friend').forEach(button=>{
    {...rest,offset:.12},{...rest,offset:.82},
    {opacity:0,transform:'translateY(4px)'}
   ],1600)
-  if(reducedMotion.matches) return
   const friend=beach.contentDocument?.getElementById(button.dataset.animal)
   if(!friend) return
-  friend.getAnimations().forEach(animation=>animation.cancel())
-  const poses=friend.id==='penny'
-   ? ['none','translateY(5px) scale(1.08,.91)','translateY(-18px) rotate(6deg)','translateY(2px)','translateY(-7px)','none']
-   : ['none','rotate(-12deg)','rotate(12deg)','rotate(-7deg)','rotate(5deg)','none']
-  friend.animate(poses.map(transform=>({transform,easing:'ease-in-out'})),820)
+  clearTimeout(resetFace)
+  friend.classList.add('happy')
+  resetFace=setTimeout(()=>friend.classList.remove('happy'),1450)
  }
 })
 const icons={
