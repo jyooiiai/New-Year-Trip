@@ -12,11 +12,11 @@
 <style>
 *{box-sizing:border-box}
 html{--ocean:#087495;--paper:#fff3d4;background-color:var(--ocean)}
-/* Keep a visible blue edge even when the browser reports a zero top inset. */
-.status-edge{position:fixed;inset:0 0 auto;height:max(2px,env(safe-area-inset-top,0px));background:var(--ocean);pointer-events:none;z-index:4}
+/* Keep the status area outside the scrollport, even with a collapsed browser toolbar. */
+html,body{overflow:hidden;overscroll-behavior:none}
 body{margin:0;background-color:var(--ocean);color:#204d69;font:15px Arial,sans-serif}
-main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
-header{height:calc(min(85.23vw,475px) + env(safe-area-inset-top));flex:none;position:relative;isolation:isolate;overflow:hidden;background:var(--ocean);color:white;text-align:center;padding-top:calc(min(6vw,38px) + env(safe-area-inset-top));text-shadow:0 2px 8px #00325280}
+main{display:flex;flex-direction:column;position:fixed;inset:max(4px,env(safe-area-inset-top,0px)) 0 0;overflow-y:auto;overscroll-behavior-y:contain}
+header{height:min(85.23vw,475px);flex:none;position:relative;isolation:isolate;overflow:hidden;background:var(--ocean);color:white;text-align:center;padding-top:min(6vw,38px);text-shadow:0 2px 8px #00325280}
 /* Keep the water texture separate from the moving foreground. */
 header:before,header:after,header object{pointer-events:none;position:absolute;bottom:0;left:0;width:100%;height:min(85.23vw,475px);z-index:-2}
 header:before{content:"";background:linear-gradient(#087495,#0c85a6 40%,#32c6cb 65%,#98efda 90%);z-index:-4}
@@ -27,7 +27,7 @@ small:before,small:after{content:'✦';margin:0 10px}
 h1{color:#ffeb00;text-shadow:none;font:400 min(12.6vw,70px)/1.42 Pacifico,cursive;margin:0 0 min(1.6vw,9px);transform:rotate(-3deg)}
 .duration{font-size:clamp(12px,3.35vw,18px);font-weight:bold}
 button b{font-size:clamp(10px,2.8vw,13px);font-weight:normal}
-section{position:relative;flex:1;margin-top:max(-9vw,-42px);border-radius:28px 28px 0 0;background:linear-gradient(#fff3d4,#fffdf7 230px);padding:21px max(5.5vw,env(safe-area-inset-left),env(safe-area-inset-right)) calc(98px + env(safe-area-inset-bottom))}
+section{position:relative;flex:1 0 auto;margin-top:max(-9vw,-42px);border-radius:28px 28px 0 0;background:linear-gradient(#fff3d4,#fffdf7 230px);padding:21px max(5.5vw,env(safe-area-inset-left),env(safe-area-inset-right)) calc(98px + env(safe-area-inset-bottom))}
 section>*{max-width:640px;margin-inline:auto}
 nav{position:relative;isolation:isolate;display:flex;background:#ffffff;padding:4px;border-radius:30px;box-shadow:0 4px 12px #82445616}
 nav button{height:50px;font-size:clamp(17px,4.8vw,20px)}
@@ -93,7 +93,7 @@ details.closing summary>svg{transform:none}
 .thumbnail svg{position:absolute;right:9px;bottom:9px;background:#06475abb;color:white;width:31px;height:31px;padding:6px;border-radius:50%}
 [data-place] a{font-size:12px;text-decoration:underline;text-underline-offset:3px}
 [data-place] .credit{font-size:11px;line-height:1.4;color:#536f82;overflow-wrap:anywhere}
-html:has(#viewer[open]){overflow:hidden}
+body:has(dialog[open]) main{overflow-y:hidden}
 #viewer{border:0;background:#041e2af7;color:white;max-width:none;max-height:none;width:100%;height:100%;padding:env(safe-area-inset-top) 0 max(16px,env(safe-area-inset-bottom));cursor:pointer}
 #viewer[open]{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
 #viewer img{width:auto;height:auto;max-width:100%;max-height:calc(100% - 58px);object-fit:contain}
@@ -156,11 +156,11 @@ section:before{content:"";position:absolute;inset:0;border-radius:inherit;z-inde
  24%{opacity:1;transform:scale(.96)}
  52%,100%{opacity:0;transform:scale(1.1)}
 }
-html{scroll-padding-block:calc(80px + env(safe-area-inset-top)) calc(92px + env(safe-area-inset-bottom))}
+main{scroll-padding-block:80px calc(92px + env(safe-area-inset-bottom))}
 @media(min-height:520px){
- .day-bar{position:sticky;top:calc(8px + env(safe-area-inset-top));z-index:2}
+ .day-bar{position:sticky;top:8px;z-index:2}
  .reading .day-bar:before{
-  content:"";position:absolute;top:calc(-21px - env(safe-area-inset-top));bottom:-15px;
+  content:"";position:absolute;top:-21px;bottom:-15px;
   left:50%;width:100vw;transform:translateX(-50%);pointer-events:none;
   background:linear-gradient(var(--paper) calc(100% - 16px),transparent)
  }
@@ -183,7 +183,6 @@ html{scroll-padding-block:calc(80px + env(safe-area-inset-top)) calc(92px + env(
 .prep svg{grid-row:1/3;width:clamp(31px,9.5vw,40px);height:auto;padding:7px;border-radius:13px;color:white;background:var(--accent)}
 .prep button:after{content:"";grid-area:1/3/3/4;border:solid var(--accent);border-width:0 1.7px 1.7px 0;width:6px;height:6px;transform:rotate(-45deg)}
 .prep em{grid-area:2/2;font:normal 12px Arial;color:#506878}
-html:has(.sheet[open]){overflow:hidden}
 .sheet{--accent:#126e79;border:none;border-radius:28px 28px 0 0;margin:auto auto 0;width:min(100%,580px);max-width:none;max-height:86dvh;padding:0 22px calc(24px + env(safe-area-inset-bottom));color:#204d69;overscroll-behavior:contain}
 .sheet::backdrop{background:#092d4e80}
 .sheet form{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:inherit;padding:13px 0;z-index:1}
@@ -212,7 +211,6 @@ html:has(.sheet[open]){overflow:hidden}
 </style>
 </head>
 <body>
-<div class="status-edge" aria-hidden="true"></div>
 <main>
 <header>
 <object data="summer.svg?v=7" type="image/svg+xml" tabindex="-1" aria-hidden="true"></object>
@@ -445,39 +443,28 @@ function pauseBeach(duration){
  },duration)
  if(!alreadyPaused) syncBeach()
 }
-// Measure the top safe area on resize, keeping layout reads out of scrolling.
+const scroller=document.querySelector('main')
 const page=document.documentElement
 const themeColor=document.querySelector('meta[name="theme-color"]')
 const itinerary=document.querySelector('section')
 function syncTheme(){
  themeColor.content=getComputedStyle(page).getPropertyValue('--ocean').trim()
 }
-// Mobile browser controls can finish expanding after the document reaches the top.
-let themeTimer
-function restoreTopTheme(){
- clearTimeout(themeTimer)
- if(scrollY<=1) themeTimer=setTimeout(()=>{
-  if(scrollY<=1) syncTheme()
- },150)
-}
-window.visualViewport?.addEventListener('resize',restoreTopTheme)
-window.addEventListener('pageshow',restoreTopTheme)
 let readingAt=Infinity
 function syncStickyBar(){
- page.classList.toggle('reading',scrollY>=readingAt)
+ page.classList.toggle('reading',scroller.scrollTop>=readingAt)
 }
 function measureEdges(){
- const bar=document.querySelector('.day-bar')
- const inset=parseFloat(getComputedStyle(bar).top)||0
- readingAt=itinerary.getBoundingClientRect().top+scrollY-inset
+ readingAt=itinerary.offsetTop-8
  syncStickyBar()
 }
 new ResizeObserver(measureEdges).observe(document.querySelector('header'))
-window.addEventListener('resize',measureEdges)
-window.addEventListener('pageshow',measureEdges)
-window.addEventListener('scroll',()=>{
+window.addEventListener('pageshow',()=>{
+ measureEdges()
+ syncTheme()
+})
+scroller.addEventListener('scroll',()=>{
  syncStickyBar()
- if(scrollY<=1) restoreTopTheme()
  pauseBeach(180)
 },{passive:true})
 const large=viewer.querySelector('img')
