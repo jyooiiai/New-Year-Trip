@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#208eb0">
+<meta name="theme-color" content="#087495">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Port Dickson · New Year Getaway</title>
@@ -11,8 +11,8 @@
 *{box-sizing:border-box}
 body{margin:0;background:#fffdf7;color:#204d69;font:15px Arial,sans-serif}
 main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
-header{height:calc(min(75.45vw,420px) + env(safe-area-inset-top));flex:none;position:relative;isolation:isolate;overflow:hidden;background:#208eb0;color:white;text-align:center;padding-top:calc(min(8vw,48px) + env(safe-area-inset-top));text-shadow:0 2px 8px #00325280}
-header img{position:absolute;bottom:0;left:0;width:100%;height:min(75.45vw,420px);z-index:-2}
+header{height:calc(min(75.45vw,420px) + env(safe-area-inset-top));flex:none;position:relative;isolation:isolate;overflow:hidden;background:#087495;color:white;text-align:center;padding-top:calc(min(6vw,38px) + env(safe-area-inset-top));text-shadow:0 2px 8px #00325280}
+header object{pointer-events:none;position:absolute;bottom:0;left:0;width:100%;height:min(75.45vw,420px);z-index:-2}
 .tide{display:none}
 @media (prefers-reduced-motion:no-preference){
  .tide{display:block;position:fixed;inset:0;z-index:5;overflow:hidden;pointer-events:none;animation:clear 1.85s forwards}
@@ -29,12 +29,14 @@ header img{position:absolute;bottom:0;left:0;width:100%;height:min(75.45vw,420px
 @keyframes clear{100%{visibility:hidden}}
 small{font-size:clamp(10px,2.65vw,14px);letter-spacing:.22em;font-weight:bold}
 small:before,small:after{content:'✦';margin:0 10px}
-h1{color:#ffe366;text-shadow:0 3px #096989;font:bold italic min(13vw,76px)/1 Georgia,'Times New Roman',serif;letter-spacing:-.055em;margin:min(2vw,14px) 0}
-.duration{font-size:clamp(13px,3.4vw,18px);letter-spacing:.04em}
+@font-face{font-family:Pacifico;src:url(fonts/pacifico.woff2) format('woff2');font-display:swap}
+h1{color:#ffeb00;text-shadow:0 3px #034566,0 5px 10px #00476066;font:400 min(12.6vw,70px)/1.42 Pacifico,cursive;margin:0 0 min(1.6vw,9px);transform:rotate(-3deg)}
+.duration{font-size:clamp(12px,3.35vw,18px);font-weight:bold}
+button b{font-size:clamp(10px,2.8vw,13px);font-weight:normal}
 section{position:relative;flex:1;margin-top:max(-9vw,-42px);border-radius:28px 28px 0 0;background:linear-gradient(#fff3d4,#fffdf7 230px);padding:21px max(5.5vw,env(safe-area-inset-left),env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom))}
 section>*{max-width:640px;margin-inline:auto}
 nav{position:relative;isolation:isolate;display:flex;background:#ffffff;padding:4px;border-radius:30px}
-button{cursor:pointer;border:none;background:none;color:#50718c;font:bold 15px Arial;flex:1;display:flex;justify-content:center;align-items:center;gap:9px;height:43px;border-radius:25px}
+button{cursor:pointer;border:none;background:none;color:#50718c;font:bold 15px Arial;flex:1;display:flex;justify-content:center;align-items:center;gap:clamp(5px,1.7vw,9px);height:43px;border-radius:25px}
 button[aria-pressed=true]{color:#115363}
 nav:before{content:'';position:absolute;inset:4px auto 4px 4px;width:calc(50% - 4px);border-radius:25px;z-index:-1;background:#83e4dc;box-shadow:0 3px 7px #67b6e634}
 svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -46,8 +48,6 @@ details+details{border-top:1px solid #dceff9}
 summary{list-style:none;cursor:pointer;padding:17px 19px 18px 0;position:relative}
 summary::-webkit-details-marker{display:none}
 i{position:absolute;left:-54px;top:20px;background:#d9f7f3;border-radius:100%;width:42px;height:42px;display:grid;place-items:center;color:#137f8f}
-details:nth-child(3n+1) i{background:#ffedb4;color:#ab620e}
-details:nth-child(3n+2) i{background:#ffe1d7;color:#bd5043}
 i svg{width:23px;height:23px}
 time{display:block;font-size:12px;font-weight:bold;letter-spacing:.055em;color:#077582}
 strong{display:block;margin:5px 0;font-size:17px;letter-spacing:-.025em}
@@ -94,10 +94,10 @@ details[open] i{background:#94e8dd;color:#12638f}
 </div>
 <main>
 <header>
-<img src="summer.svg" alt="">
-<small>NEW YEAR GETAWAY</small><h1>Port Dickson</h1><div class="duration">2 Days &nbsp;·&nbsp; 1 Night</div></header>
+<object data="summer.svg" type="image/svg+xml" tabindex="-1" aria-hidden="true"></object>
+<small>NEW YEAR GETAWAY</small><h1>Port Dickson</h1><div class="duration">31 December 2026 – 1 January 2027</div></header>
 <section>
-<nav aria-label="Itinerary day"><button>Day 1</button><button>Day 2</button></nav>
+<nav aria-label="Itinerary day"><button>Day 1 <b>31 Dec</b></button><button>Day 2 <b>1 Jan</b></button></nav>
 <h2></h2>
 <div id="plan"></div>
 <footer>Times are approximate · Malaysia time (MYT)</footer>
