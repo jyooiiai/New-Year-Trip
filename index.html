@@ -12,8 +12,8 @@
 <style>
 *{box-sizing:border-box}
 html{--ocean:#087495;--paper:#fff3d4;background-color:var(--ocean)}
-/* Keep the solid page canvas blue for iOS status-bar sampling. */
-body:before{content:"";position:fixed;inset:-100vh 0 auto;height:calc(100vh + env(safe-area-inset-top,0px));background:var(--ocean);pointer-events:none;z-index:4}
+/* Keep a visible blue edge even when the browser reports a zero top inset. */
+.status-edge{position:fixed;inset:0 0 auto;height:max(2px,env(safe-area-inset-top,0px));background:var(--ocean);pointer-events:none;z-index:4}
 body{margin:0;background-color:var(--ocean);color:#204d69;font:15px Arial,sans-serif}
 main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 header{height:calc(min(85.23vw,475px) + env(safe-area-inset-top));flex:none;position:relative;isolation:isolate;overflow:hidden;background:var(--ocean);color:white;text-align:center;padding-top:calc(min(6vw,38px) + env(safe-area-inset-top));text-shadow:0 2px 8px #00325280}
@@ -212,6 +212,7 @@ html:has(.sheet[open]){overflow:hidden}
 </style>
 </head>
 <body>
+<div class="status-edge" aria-hidden="true"></div>
 <main>
 <header>
 <object data="summer.svg?v=7" type="image/svg+xml" tabindex="-1" aria-hidden="true"></object>
@@ -448,6 +449,19 @@ function pauseBeach(duration){
 const page=document.documentElement
 const themeColor=document.querySelector('meta[name="theme-color"]')
 const itinerary=document.querySelector('section')
+function syncTheme(){
+ themeColor.content=getComputedStyle(page).getPropertyValue('--ocean').trim()
+}
+// Mobile browser controls can finish expanding after the document reaches the top.
+let themeTimer
+function restoreTopTheme(){
+ clearTimeout(themeTimer)
+ if(scrollY<=1) themeTimer=setTimeout(()=>{
+  if(scrollY<=1) syncTheme()
+ },150)
+}
+window.visualViewport?.addEventListener('resize',restoreTopTheme)
+window.addEventListener('pageshow',restoreTopTheme)
 let readingAt=Infinity
 function syncStickyBar(){
  page.classList.toggle('reading',scrollY>=readingAt)
@@ -463,6 +477,7 @@ window.addEventListener('resize',measureEdges)
 window.addEventListener('pageshow',measureEdges)
 window.addEventListener('scroll',()=>{
  syncStickyBar()
+ if(scrollY<=1) restoreTopTheme()
  pauseBeach(180)
 },{passive:true})
 const large=viewer.querySelector('img')
@@ -595,7 +610,7 @@ buttons.forEach((button,i)=>{
   if(button.getAttribute('aria-pressed')==='true') return
   night=i===1
   document.documentElement.classList.toggle('night',night)
-  themeColor.content=getComputedStyle(page).getPropertyValue('--ocean').trim()
+  syncTheme()
   document.querySelector('h1').setAttribute('aria-label',night?'Happy New Year!':'Port Dickson')
   syncBeach()
   document.querySelector('nav').classList.toggle('second',i===1)
