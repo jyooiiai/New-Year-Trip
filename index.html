@@ -82,6 +82,14 @@ details[open] i{background:#94e8dd;color:#12638f}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
 @keyframes bob{30%{transform:translateY(-5px) rotate(-12deg) scale(1.15)}65%{transform:translateY(2px) rotate(8deg)}}
 @keyframes ripple{to{transform:scale(1.65);opacity:0}}
+.friends{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,557.33px);aspect-ratio:440/375;pointer-events:none;z-index:1}
+.friend{position:absolute;width:36%;height:37%;border-radius:50%;pointer-events:auto}
+.friend:focus-visible{outline:3px dashed white}
+.penny{left:11%;top:45%}
+.jiayi{right:11%;top:41%}
+.friend span{position:absolute;top:92%;padding:3px 13px;background:#fffdf7;color:#12566a;font-weight:bold;border-radius:20px;box-shadow:0 3px 8px #00607730;opacity:0;pointer-events:none}
+.friend span:before{content:"";position:absolute;left:calc(50% - 5px);top:-4px;width:10px;height:10px;background:inherit;transform:rotate(45deg)}
+a svg:last-child{flex:none;width:16px;height:16px;stroke-width:2}
 </style>
 </head>
 <body>
@@ -94,7 +102,11 @@ details[open] i{background:#94e8dd;color:#12638f}
 </div>
 <main>
 <header>
-<object data="summer.svg?v=2" type="image/svg+xml" tabindex="-1" aria-hidden="true"></object>
+<object data="summer.svg?v=3" type="image/svg+xml" tabindex="-1" aria-hidden="true"></object>
+<div class="friends">
+ <button class="friend penny" data-animal="penny" aria-label="Play with Penny the dog"><span>Penny</span></button>
+ <button class="friend jiayi" data-animal="jiayi" aria-label="Play with Jia Yi the cat"><span>Jia Yi</span></button>
+</div>
 <small>NEW YEAR GETAWAY</small><h1>Port Dickson</h1><div class="duration">31 December 2026 – 1 January 2027</div></header>
 <section>
 <nav aria-label="Itinerary day"><button>Day 1 <b>31 Dec</b></button><button>Day 2 <b>1 Jan</b></button></nav>
@@ -104,7 +116,30 @@ details[open] i{background:#94e8dd;color:#12638f}
 </section>
 </main>
 <script>
+const beach=document.querySelector('header object')
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
+document.querySelectorAll('.friend').forEach(button=>{
+ const label=button.querySelector('span')
+ button.onclick=()=>{
+  label.getAnimations().forEach(animation=>animation.cancel())
+  const rest={opacity:1,transform:'none'}
+  label.animate(reducedMotion.matches?[rest,rest]:[
+   {opacity:0,transform:'translateY(-10px) scale(.7)'},
+   {...rest,offset:.12},{...rest,offset:.82},
+   {opacity:0,transform:'translateY(4px)'}
+  ],1600)
+  if(reducedMotion.matches) return
+  const friend=beach.contentDocument?.getElementById(button.dataset.animal)
+  if(!friend) return
+  friend.getAnimations().forEach(animation=>animation.cancel())
+  const poses=friend.id==='penny'
+   ? ['none','translateY(5px) scale(1.08,.91)','translateY(-18px) rotate(6deg)','translateY(2px)','translateY(-7px)','none']
+   : ['none','rotate(-12deg)','rotate(12deg)','rotate(-7deg)','rotate(5deg)','none']
+  friend.animate(poses.map(transform=>({transform,easing:'ease-in-out'})),820)
+ }
+})
 const icons={
+ directions:'M21 3L3 10l8 3 3 8Z',
  sunset:'M2 17h20M5 21h14M6 17a6 6 0 0 1 12 0M12 8V5M3 9l2 2M21 9l-2 2M2 14h1M21 14h1',
  sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
  wave:'M2 9q2.5-3 5 0t5 0 5 0 5 0M2 15q2.5-3 5 0t5 0 5 0 5 0',
@@ -132,7 +167,7 @@ const days=[
  ['meal','12:30 PM','Local lunch','Coconut Bay or Lucky King Bun','Try 椰树下玉记面馆 near Coconut Bay for noodles, or share the signature curry chicken bun (咖喱鸡面包) at 好运面包王.',['椰树下玉记面馆 Coconut Bay','好运面包王 Lucky King Bun']]
  ]
 ]
-const buttons=document.querySelectorAll('button')
+const buttons=document.querySelectorAll('nav button')
 buttons.forEach((button,i)=>{
  button.insertAdjacentHTML('afterbegin',icon(i?'sun':'sunset'))
  button.onclick=()=>{
@@ -143,7 +178,7 @@ buttons.forEach((button,i)=>{
   document.querySelector('h2').innerHTML=(i?'A coastal morning':'Arrival & sunset')+icon('wave')
   document.querySelector('#plan').innerHTML=days[i].map(([symbol,time,title,place,note,maps=[]],order)=>
    `<details style="--order:${order}"><summary><i>${icon(symbol)}</i><time>${time}</time><strong>${title}</strong><span>${place}</span>${icon('down')}</summary>
-   <article><p>${note}</p>${maps.map(name=>`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name+', Port Dickson, Malaysia')}">${icon('pin')}${name} ↗</a>`).join('')}</article></details>`).join('')
+   <article><p>${note}</p>${maps.map(name=>`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name+', Port Dickson, Malaysia')}">${icon('pin')}${name}${icon('directions')}</a>`).join('')}</article></details>`).join('')
  }
 })
 buttons[0].click()

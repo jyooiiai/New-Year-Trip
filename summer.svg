@@ -56,6 +56,7 @@
 <!-- Puppy in a watermelon ring -->
 <g transform="translate(128 273) rotate(-6)">
  <g class="swimmer">
+  <g id="penny" style="transform-origin:0 -30px">
   <ellipse cy="15" rx="73" ry="24" fill="#10899c" opacity=".36"/>
   <use href="#wake"/>
   <ellipse rx="72" ry="30" fill="#28ae88"/>
@@ -82,11 +83,13 @@
    </g>
   </g>
   <g fill="white"><ellipse cx="-29" cy="-12" rx="13" ry="18"/><ellipse cx="29" cy="-12" rx="13" ry="18"/></g>
+  </g>
  </g>
 </g>
 <!-- Ginger kitten in a sunshine ring -->
 <g transform="translate(310 258) rotate(6)">
  <g class="swimmer kitten">
+  <g id="jiayi" style="transform-origin:0 -30px">
   <ellipse cy="15" rx="70" ry="24" fill="#10899c" opacity=".36"/>
   <use href="#wake"/>
   <ellipse rx="71" ry="32" fill="#ffb52d"/>
@@ -106,6 +109,7 @@
    </g>
   </g>
   <g fill="#ffb36f"><ellipse cx="-28" cy="-9" rx="13" ry="17"/><ellipse cx="28" cy="-9" rx="13" ry="17"/></g>
+  </g>
  </g>
 </g>
 </svg>
