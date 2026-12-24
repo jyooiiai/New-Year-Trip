@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Port Dickson · New Year Getaway</title>
+<link rel="preload" href="midnight.svg?v=6" as="image">
 <link rel="preload" href="fonts/pacifico.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 *{box-sizing:border-box}
@@ -35,7 +36,7 @@ button[aria-pressed=true]{color:#115363}
 nav:before{content:'';position:absolute;inset:4px auto 4px 4px;width:calc(50% - 4px);border-radius:25px;z-index:-1;background:#60dfd3;box-shadow:0 3px 7px #67b6e634}
 svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 h2{font:normal 28px Georgia,serif;letter-spacing:-.04em;margin:26px auto 17px;display:flex;align-items:center;gap:12px}
-h2 svg{color:#28b9ba;width:31px;height:26px}
+#plan{padding-top:13px}
 details{position:relative;padding-left:54px}
 details:not(:last-child):before{content:'';position:absolute;left:20px;top:30px;bottom:-19px;border-left:2px dotted #9edddc}
 details+details{border-top:1px solid #dceff9}
@@ -43,7 +44,7 @@ summary{list-style:none;cursor:pointer;padding:17px 19px 18px 0;position:relativ
 summary::-webkit-details-marker{display:none}
 summary i{position:absolute;left:-54px;top:20px;background:#d9f7f3;border-radius:100%;width:42px;height:42px;display:grid;place-items:center;color:#137f8f}
 summary i svg{width:23px;height:23px}
-time{display:block;font-size:12px;font-weight:bold;letter-spacing:.055em;color:#077582}
+time{display:block;font-size:12px;font-weight:bold;letter-spacing:.055em;color:#914627}
 summary strong{display:block;margin:5px 0;font:normal 21px Georgia,serif;letter-spacing:-.025em}
 span,p{font-size:14px;line-height:1.5;color:#536f82}
 summary>svg{position:absolute;right:0;top:42%;color:#64829c;width:18px}
@@ -61,7 +62,6 @@ button,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:transpare
  summary>svg{transition:transform .3s}
  button[aria-pressed=true] svg{animation:bob .5s}
  .switching details{animation:rise .36s backwards;animation-delay:calc(var(--order) * 45ms)}
- .switching h2 svg{animation:bob .55s}
 
 }
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
@@ -124,16 +124,14 @@ section:before{content:"";position:absolute;inset:0;border-radius:inherit;z-inde
 .night nav:before{background:#ff9dc5;box-shadow:none}
 .night section nav button[aria-pressed=true]{color:#551832}
 .night section :is(span,p,.credit,nav button){color:#49637a}
-.night section :is(time,a){color:#963557}
-.night h2 svg,.night summary>svg{color:#ad446a}
+.night section a{color:#963557}
+.night summary>svg{color:#ad446a}
 .night summary i{background:#ffc8da;color:#92294e}
 .night details:before{border-color:#e68ca6}
 .night details+details{border-color:#c0607c38}
 .night header{text-shadow:0 1px 4px #102e58}
 @media (prefers-reduced-motion:no-preference){
- .midnight{transition:opacity .55s ease}
  h1 svg{transition:opacity .22s ease}
- .night .greeting,html:not(.night) h1 svg{transition-delay:.22s}
  .night .greeting text{animation:lettering 3.08s step-end}
  .night #script path{stroke-dasharray:1 1;animation:write var(--speed) linear var(--start) both}
  .night .watcher{animation:sway 2.5s ease-in-out infinite alternate}
@@ -248,7 +246,6 @@ html:has(.sheet[open]){overflow:hidden}
 </svg></h1><div class="duration">31 December 2026 – 1 January 2027</div></header>
 <section>
 <nav aria-label="Itinerary day"><button>Day 1 <b>31 Dec</b></button><button>Day 2 <b>1 Jan</b></button></nav>
-<h2></h2>
 <div id="plan"></div>
 </section>
 </main>
@@ -323,7 +320,6 @@ const icons={
  directions:'M21 3L3 10l8 3 3 8Z',
  sunset:'M2 17h20M5 21h14M6 17a6 6 0 0 1 12 0M12 8V5M3 9l2 2M21 9l-2 2M2 14h1M21 14h1',
  sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
- wave:'M2 9q2.5-3 5 0t5 0 5 0 5 0M2 15q2.5-3 5 0t5 0 5 0 5 0',
  down:'M6 9l6 6 6-6',
  pin:'M20 10q0 5-8 12-8-7-8-12a8 8 0 0 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
  meal:'M4 3v6q3 5 6 0V3M7 3v18M19 21V3q-5 2-5 11h5',
@@ -503,7 +499,6 @@ buttons.forEach((button,i)=>{
  button.insertAdjacentHTML('afterbegin',icon(i?'sun':'sunset'))
  button.onclick=()=>{
   if(button.getAttribute('aria-pressed')==='true') return
-  if(document.querySelector('details')) pauseBeach(560)
   night=i===1
   document.documentElement.classList.toggle('night',night)
   document.querySelector('meta[name="theme-color"]').content=night?'#102e58':'#087495'
@@ -512,7 +507,6 @@ buttons.forEach((button,i)=>{
   document.querySelector('nav').classList.toggle('second',i===1)
   document.querySelector('section').classList.toggle('switching',!!document.querySelector('details'))
   buttons.forEach(b=>b.setAttribute('aria-pressed',b===button))
-  document.querySelector('h2').innerHTML=(i?'First morning of 2027':'Arrival & sunset')+icon('wave')
   document.querySelector('#plan').innerHTML=days[i].map(([symbol,time,title,place,note,maps=[]],order)=>
    `<details style="--order:${order}"><summary><i>${icon(symbol)}</i><time>${time}</time><strong>${title}</strong><span>${place}</span>${icon('down')}</summary>
    <div class="panel"><article><p>${note}</p>${maps.map(name=>`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name+', Port Dickson, Malaysia')}">${icon('pin')}${name}${icon('directions')}</a><div data-place="${name}"></div>`).join('')}</article></div></details>`).join('')
