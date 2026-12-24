@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Port Dickson · New Year Getaway</title>
+<link rel="preload" href="fonts/pacifico.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fffdf7;color:#204d69;font:15px Arial,sans-serif}
@@ -30,7 +31,7 @@ header object{pointer-events:none;position:absolute;bottom:0;left:0;width:100%;h
 small{font-size:clamp(10px,2.65vw,14px);letter-spacing:.22em;font-weight:bold}
 small:before,small:after{content:'✦';margin:0 10px}
 @font-face{font-family:Pacifico;src:url(fonts/pacifico.woff2) format('woff2');font-display:swap}
-h1{color:#ffeb00;text-shadow:0 3px #034566,0 5px 10px #00476066;font:400 min(12.6vw,70px)/1.42 Pacifico,cursive;margin:0 0 min(1.6vw,9px);transform:rotate(-3deg)}
+h1{color:#ffeb00;text-shadow:none;font:400 min(12.6vw,70px)/1.42 Pacifico,cursive;margin:0 0 min(1.6vw,9px);transform:rotate(-3deg)}
 .duration{font-size:clamp(12px,3.35vw,18px);font-weight:bold}
 button b{font-size:clamp(10px,2.8vw,13px);font-weight:normal}
 section{position:relative;flex:1;margin-top:max(-9vw,-42px);border-radius:28px 28px 0 0;background:linear-gradient(#fff3d4,#fffdf7 230px);padding:21px max(5.5vw,env(safe-area-inset-left),env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom))}
@@ -90,6 +91,15 @@ details[open] i{background:#94e8dd;color:#12638f}
 .friend span{position:absolute;top:92%;padding:3px 13px;background:#fffdf7;color:#12566a;font-weight:bold;border-radius:20px;box-shadow:0 3px 8px #00607730;opacity:0;pointer-events:none}
 .friend span:before{content:"";position:absolute;left:calc(50% - 5px);top:-4px;width:10px;height:10px;background:inherit;transform:rotate(45deg)}
 a svg:last-child{flex:none;width:16px;height:16px;stroke-width:2}
+h1 svg{display:block;width:5.96em;height:1.42em;margin:auto;fill:currentColor;stroke:none;overflow:visible;filter:drop-shadow(0 3px #034566) drop-shadow(0 2px 5px #00476066)}
+h1 text{font:100px Pacifico,cursive}
+@media (prefers-reduced-motion:no-preference){
+ /* Trace the Pacifico pen strokes once, then leave the full text unmasked. */
+ h1 text{animation:trace 3.7s step-end}
+ #ink path{stroke-dasharray:1 1;animation:write var(--speed) linear calc(1.05s + var(--start)) both}
+}
+@keyframes trace{from{mask:url(#ink)}to{mask:none}}
+@keyframes write{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
@@ -107,7 +117,27 @@ a svg:last-child{flex:none;width:16px;height:16px;stroke-width:2}
  <button class="friend penny" data-animal="penny" aria-label="Play with Penny the dog"><span>Penny</span></button>
  <button class="friend jiayi" data-animal="jiayi" aria-label="Play with Jia Yi the cat"><span>Jia Yi</span></button>
 </div>
-<small>NEW YEAR GETAWAY</small><h1>Port Dickson</h1><div class="duration">31 December 2026 – 1 January 2027</div></header>
+<small>NEW YEAR GETAWAY</small><h1 aria-label="Port Dickson">
+<svg viewBox="0 -10 596 142" aria-hidden="true">
+ <mask id="ink" maskUnits="userSpaceOnUse" x="0" y="-10" width="596" height="142">
+  <g fill="none" stroke="white" stroke-width="19" stroke-linecap="round" stroke-linejoin="round">
+   <path pathLength="1" style="--start:0s;--speed:.42s" d="M54 38L42 99C38 114 15 103 21 65S47 20 62 20C99 20 94 75 36 67"/>
+   <path pathLength="1" style="--start:.41s;--speed:.21s" d="M119 62C92 45 84 101 110 94C128 91 126 55 118 60S121 85 144 73"/>
+   <path pathLength="1" style="--start:.61s;--speed:.16s" d="M146 55L141 96Q152 55 170 59L169 78L178 69"/>
+   <path pathLength="1" style="--start:.76s;--speed:.25s" d="M193 57C226 49 221 1 206 22S185 118 220 88M183 57H223"/>
+   <path pathLength="1" style="--start:1.07s;--speed:.38s" d="M276 36L265 94Q319 102 322 53C328 12 280 12 255 30"/>
+   <path pathLength="1" style="--start:1.45s;--speed:.13s" d="M347 54Q329 116 366 84"/>
+   <path pathLength="1" style="--start:1.58s;--speed:.05s" d="M348 39l2-2"/>
+   <path pathLength="1" style="--start:1.63s;--speed:.15s" d="M386 71C387 41 359 64 365 86Q374 105 405 85"/>
+   <path pathLength="1" style="--start:1.78s;--speed:.29s" stroke-width="23" d="M405 65C429 46 438 3 421 11Q405 19 404 98C411 59 437 48 437 68Q437 78 425 84Q427 105 453 86"/>
+   <path pathLength="1" style="--start:2.07s;--speed:.14s" d="M453 86L470 55C449 69 502 101 461 95Q484 100 499 84"/>
+   <path pathLength="1" style="--start:2.21s;--speed:.19s" d="M521 62C494 45 486 101 512 94C530 91 528 55 520 60S523 85 546 73"/>
+   <path pathLength="1" style="--start:2.4s;--speed:.18s" d="M547 55L543 97Q552 60 572 59L568 97"/>
+  </g>
+ </mask>
+ <text x="10" y="100">Port Dickson</text>
+</svg>
+</h1><div class="duration">31 December 2026 – 1 January 2027</div></header>
 <section>
 <nav aria-label="Itinerary day"><button>Day 1 <b>31 Dec</b></button><button>Day 2 <b>1 Jan</b></button></nav>
 <h2></h2>
