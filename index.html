@@ -440,7 +440,7 @@ buttons.forEach((button,i)=>{
   document.querySelector('nav').classList.toggle('second',i===1)
   document.querySelector('section').classList.toggle('switching',!!document.querySelector('details'))
   buttons.forEach(b=>b.setAttribute('aria-pressed',b===button))
-  document.querySelector('h2').innerHTML=(i?'A coastal morning':'Arrival & sunset')+icon('wave')
+  document.querySelector('h2').innerHTML=(i?'First morning of 2027':'Arrival & sunset')+icon('wave')
   document.querySelector('#plan').innerHTML=days[i].map(([symbol,time,title,place,note,maps=[]],order)=>
    `<details style="--order:${order}"><summary><i>${icon(symbol)}</i><time>${time}</time><strong>${title}</strong><span>${place}</span>${icon('down')}</summary>
    <div class="panel"><article><p>${note}</p>${maps.map(name=>`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name+', Port Dickson, Malaysia')}">${icon('pin')}${name}${icon('directions')}</a><div data-place="${name}"></div>`).join('')}</article></div></details>`).join('')
