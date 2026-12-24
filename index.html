@@ -13,9 +13,8 @@
 *{box-sizing:border-box}
 html{--ocean:#087495;--paper:#fff3d4;background-color:var(--ocean)}
 /* The top inset scrolls away with the illustration. */
-html,body{overflow:hidden;overscroll-behavior:none}
 body{margin:0;background-color:var(--ocean);color:#204d69;font:15px Arial,sans-serif}
-main{display:flex;flex-direction:column;position:fixed;inset:0;overflow-y:auto;overscroll-behavior-y:contain}
+main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 header{margin-top:env(safe-area-inset-top,0px);height:min(85.23vw,475px);flex:none;position:relative;isolation:isolate;overflow:hidden;background:var(--ocean);color:white;text-align:center;padding-top:min(6vw,38px);text-shadow:0 2px 8px #00325280}
 /* Keep the water texture separate from the moving foreground. */
 header:before,header:after,header object{pointer-events:none;position:absolute;bottom:0;left:0;width:100%;height:min(85.23vw,475px);z-index:-2}
@@ -93,7 +92,7 @@ details.closing summary>svg{transform:none}
 .thumbnail svg{position:absolute;right:9px;bottom:9px;background:#06475abb;color:white;width:31px;height:31px;padding:6px;border-radius:50%}
 [data-place] a{font-size:12px;text-decoration:underline;text-underline-offset:3px}
 [data-place] .credit{font-size:11px;line-height:1.4;color:#536f82;overflow-wrap:anywhere}
-body:has(dialog[open]) main{overflow-y:hidden}
+html:has(dialog[open]){overflow:hidden}
 #viewer{border:0;background:#041e2af7;color:white;max-width:none;max-height:none;width:100%;height:100%;padding:env(safe-area-inset-top) 0 max(16px,env(safe-area-inset-bottom));cursor:pointer}
 #viewer[open]{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
 #viewer img{width:auto;height:auto;max-width:100%;max-height:calc(100% - 58px);object-fit:contain}
@@ -156,15 +155,7 @@ section:before{content:"";position:absolute;inset:0;border-radius:inherit;z-inde
  24%{opacity:1;transform:scale(.96)}
  52%,100%{opacity:0;transform:scale(1.1)}
 }
-main{scroll-padding-block:calc(80px + env(safe-area-inset-top,0px)) calc(92px + env(safe-area-inset-bottom))}
-@media(min-height:520px){
- .day-bar{position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:2}
- .reading .day-bar:before{
-  content:"";position:absolute;top:calc(-21px - env(safe-area-inset-top,0px));bottom:-15px;
-  left:50%;width:100vw;transform:translateX(-50%);pointer-events:none;
-  background:linear-gradient(var(--paper) calc(100% - 16px),transparent)
- }
-}
+html{scroll-padding-block:calc(8px + env(safe-area-inset-top,0px)) calc(92px + env(safe-area-inset-bottom))}
 .prep,.sheet{background:#fffdf7}
 .prep{
  position:fixed;inset:auto 0 0;z-index:3;display:flex;align-items:center;justify-content:center;
@@ -443,7 +434,6 @@ function pauseBeach(duration){
  },duration)
  if(!alreadyPaused) syncBeach()
 }
-const scroller=document.querySelector('main')
 const page=document.documentElement
 const themeColor=document.querySelector('meta[name="theme-color"]')
 const itinerary=document.querySelector('section')
@@ -452,15 +442,15 @@ function syncTheme(){
  themeColor.content=getComputedStyle(page).getPropertyValue(color).trim()
 }
 let readingAt=Infinity
-function syncStickyBar(){
- const reading=scroller.scrollTop>=readingAt
+function syncScrollTheme(){
+ const reading=window.scrollY>=readingAt
  if(page.classList.contains('reading')===reading) return
  page.classList.toggle('reading',reading)
  syncTheme()
 }
 function measureEdges(){
- readingAt=itinerary.offsetTop-parseFloat(getComputedStyle(document.querySelector("header")).marginTop)-8
- syncStickyBar()
+ readingAt=itinerary.offsetTop-parseFloat(getComputedStyle(document.querySelector("header")).marginTop)
+ syncScrollTheme()
 }
 new ResizeObserver(measureEdges).observe(document.querySelector('header'))
 window.addEventListener('resize',measureEdges)
@@ -468,8 +458,8 @@ window.addEventListener('pageshow',()=>{
  measureEdges()
  syncTheme()
 })
-scroller.addEventListener('scroll',()=>{
- syncStickyBar()
+window.addEventListener('scroll',()=>{
+ syncScrollTheme()
  pauseBeach(180)
 },{passive:true})
 const large=viewer.querySelector('img')
