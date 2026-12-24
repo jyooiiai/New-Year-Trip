@@ -77,9 +77,9 @@ a svg:last-child{flex:none;width:16px;height:16px;stroke-width:2}
 h1 svg{display:block;width:5.96em;height:1.42em;margin:auto;fill:currentColor;stroke:none;overflow:visible;filter:drop-shadow(0 3px #034566) drop-shadow(0 2px 5px #00476066)}
 h1 text{font:100px Pacifico,cursive}
 @media (prefers-reduced-motion:no-preference){
- /* Trace the Pacifico pen strokes once, then leave the full text unmasked. */
- h1 svg:first-child text{animation:trace 2.65s step-end}
- #ink path{stroke-dasharray:1 1;animation:write var(--speed) linear var(--start) both}
+ /* Restart the pen strokes on each return to Day 1, then leave the full text unmasked. */
+ html:not(.night) h1 svg:first-child text{animation:trace 2.87s step-end}
+ html:not(.night) #ink path{stroke-dasharray:1 1;animation:write var(--speed) linear calc(.22s + var(--start)) both}
 }
 @keyframes trace{from{mask:url(#ink)}to{mask:none}}
 @keyframes write{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
