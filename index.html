@@ -104,7 +104,7 @@ html:has(#viewer[open]){overflow:hidden}
 <body>
 <main>
 <header>
-<object data="summer.svg?v=5" type="image/svg+xml" tabindex="-1" aria-hidden="true"></object>
+<object data="summer.svg?v=6" type="image/svg+xml" tabindex="-1" aria-hidden="true"></object>
 <div class="friends">
  <button class="friend penny" data-animal="penny" aria-label="Play with Penny the dog"><span>Penny</span></button>
  <button class="friend jiayi" data-animal="jiayi" aria-label="Play with Jia Yi the cat"><span>Jia Yi</span></button>
@@ -187,15 +187,16 @@ const icons={
  hill:'M2 20L10 5l5 9 3-5 5 11ZM7 11l3 2 3-2'
 }
 const icon=name=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[name]}"/></svg>`
+const hotel='The Best Location'
 const days=[
  [
  ['sunset','5:00 – 6:00 PM','Sunset by the beach','Pantai Cahaya Negeri','Arrive between 5 and 6 and head straight to the sand. Pack a mat and fruit for a picnic. If you prefer Pantai Saujana, choose it instead so you can settle in before sunset.',['Pantai Cahaya Negeri','Pantai Saujana']],
  ['meal','7:45 PM','Dinner','Dedaun Restaurant','Head over after sunset. Check holiday hours and book ahead for New Year’s Eve. Leave time for the drive back to your hotel.',['Dedaun Restaurant']],
- ['bed','9:15 PM','Hotel check-in','Rest & freshen up','Confirm late check-in before you leave home. Take a break, touch up your makeup and charge your phone before heading out.'],
+ ['bed','9:15 PM','Hotel check-in',hotel,'Confirm late check-in before you leave home. Take a break, touch up your makeup and charge your phone before heading out.',[hotel]],
  ['stars','10:45 PM','New Year’s countdown','Port Dickson Waterfront','Allow extra time for traffic. Pick a meeting point by the promenade and welcome the new year together. Check local announcements for any events.',['Port Dickson Waterfront']]
  ],
  [
- ['bed','8:00 AM','Hotel check-out','Pack up & hit the road','Pack the night before and keep water, sunscreen and walking shoes within reach.'],
+ ['bed','8:00 AM','Hotel check-out',hotel,'Pack the night before and keep water, sunscreen and walking shoes within reach.',[hotel]],
  ['cup','8:20 AM','Morning coffee','ZUS Coffee','Grab a drink and a light breakfast before the walk. Choose a branch along your route.',['ZUS Coffee']],
  ['hill','9:15 AM','Coastal walk','Tanjung Tuan','Follow the lighthouse trail at an easy pace. Allow about 90 minutes for the return walk and photo stops. Check trail access and skip the hike in heavy rain.',['Tanjung Tuan Lighthouse']],
  ['cup','11:15 AM','Coffee by the sea','Barbosa Cove','Cool down over an iced coffee and share a snack. Check opening hours before driving over.',['Barbosa Cove']],
@@ -208,6 +209,7 @@ viewer.onclick=()=>viewer.close()
 viewer.onclose=()=>large.removeAttribute('src')
 
 const searches={
+ [hotel]:'"The Best Location" "Port Dickson"',
  'Pantai Cahaya Negeri':'"Cahaya Negeri"',
  'Pantai Saujana':'"Pantai Saujana"',
  'Dedaun Restaurant':'"Dedaun" "Port Dickson"',

@@ -8,13 +8,33 @@
 @media (prefers-reduced-motion:no-preference){
  .swimmer{animation:bob 3s ease-in-out infinite alternate}
  .kitten{animation-delay:-2.7s;animation-duration:3.6s}
- .surf{animation:tide 5s ease-in-out infinite alternate}
+ .surf{animation:tide 5.4s ease-in-out infinite}
+ .current{animation:current 7s ease-in-out infinite alternate}
+ .foam{animation:break 5.4s ease-in-out infinite}
+ .wake{animation:spread 2.7s ease-out infinite}
+ .kitten .wake{animation-delay:-1.35s}
  .sparkles{animation:glint 2s ease-in-out infinite alternate}
  .eyes{animation:blink 5s infinite}
  .kitten .eyes{animation-delay:-2s}
 }
 @keyframes bob{from{transform:translate(-2px,-4px) rotate(-2deg)}to{transform:translate(4px,4px) rotate(3deg)}}
-@keyframes tide{to{transform:translate(17px,5px)}}
+@keyframes tide{
+ 0%,100%{transform:translate(-16px,-6px)}
+ 43%{transform:translate(16px,8px)}
+ 70%{transform:translate(7px,-2px)}
+ 82%{transform:translate(-3px,1px)}
+}
+@keyframes current{to{transform:translate(30px,9px) skewX(-2deg)}}
+@keyframes break{
+ 0%,100%{transform:translate(-20px,-20px);opacity:0}
+ 25%{opacity:.85}
+ 48%{transform:translate(22px,2px);opacity:0}
+}
+@keyframes spread{
+ 0%{transform:scale(.87,.76);opacity:0}
+ 30%{opacity:.95}
+ 100%{transform:scale(1.14,1.32);opacity:0}
+}
 @keyframes glint{to{opacity:.28}}
 @keyframes blink{0%,44%,49%,100%{transform:scaleY(1)}46%,47%{transform:scaleY(.12)}}
 </style>
@@ -43,11 +63,17 @@
  </g>
 </defs>
 <path fill="url(#sea)" d="M-5000 0H5000V375H-5000Z"/>
-<path mask="url(#soft)" fill="url(#ripples)" d="M-5000 0H5000V375H-5000Z"/>
+<g mask="url(#soft)">
+ <path class="current" fill="url(#ripples)" d="M-5000 -15H5000V375H-5000Z"/>
+</g>
 <g class="sparkles">
  <use href="#shine" x="59" y="43"/><use href="#shine" x="383" y="35"/>
  <use href="#shine" x="32" y="155"/><use href="#shine" x="398" y="126"/>
  <use href="#shine" x="222" y="195"/><use href="#shine" x="406" y="231"/>
+</g>
+<g class="foam" fill="none" stroke="#efffff" stroke-linecap="round" opacity=".6">
+ <path stroke-width="3" stroke-dasharray="45 12 6 18 76 26" d="M-600 290Q-470 276-340 294T-110 297Q-31 275 40 300T181 309T327 298T473 292T645 304T900 297T1180 287"/>
+ <path stroke-width="4" stroke-dasharray="1 15 3 24 1 35" d="M-110 288Q-31 266 40 291T181 300T327 289T473 283T645 295"/>
 </g>
 <g class="surf">
  <path fill="#fff4d1" stroke="#f0fff7" stroke-width="11" d="M-5000 304H-110Q-31 282 40 307T181 316T327 305T473 299T645 311H5000V390H-5000Z"/>
@@ -61,7 +87,7 @@
  <g class="swimmer">
   <g id="penny">
   <ellipse cy="15" rx="73" ry="24" fill="#10899c" opacity=".36"/>
-  <use href="#wake"/>
+  <g class="wake"><use href="#wake"/></g>
   <ellipse rx="72" ry="30" fill="#28ae88"/>
   <ellipse cy="-6" rx="72" ry="29" fill="#b2ef87"/>
   <ellipse cy="-10" rx="71" ry="27" fill="#ff7176"/>
@@ -96,7 +122,7 @@
  <g class="swimmer kitten">
   <g id="jiayi">
   <ellipse cy="15" rx="70" ry="24" fill="#10899c" opacity=".36"/>
-  <use href="#wake"/>
+  <g class="wake"><use href="#wake"/></g>
   <ellipse rx="71" ry="32" fill="#ffb52d"/>
   <ellipse cy="-6" rx="71" ry="30" fill="#ffe455"/>
   <ellipse cy="-12" rx="48" ry="16" fill="#ec972d"/>
