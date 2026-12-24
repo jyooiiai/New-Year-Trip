@@ -8,10 +8,26 @@
 *{box-sizing:border-box}
 body{margin:0;background:#e9f3fa;color:#103558;font:15px Arial,sans-serif}
 main{max-width:460px;margin:auto;background:white;min-height:100vh;container-type:inline-size}
-header{aspect-ratio:440/332;background:url(coast.svg) center/cover;text-align:center;padding-top:7cqw}
-small{font-size:2.65cqw;letter-spacing:.22em;font-weight:bold;color:#185886}
+header{aspect-ratio:440/332;position:relative;isolation:isolate;overflow:hidden;background:#1177a1;color:white;text-align:center;padding-top:9cqw;text-shadow:0 2px 8px #00325280}
+header img,header:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+header:after{content:'';z-index:-1;background:linear-gradient(#0038559e,#00476766 40%,transparent 76%)}
+.tide{display:none}
+@media (prefers-reduced-motion:no-preference){
+ .tide{display:block;position:fixed;inset:0;z-index:5;overflow:hidden;pointer-events:none;animation:clear 1.85s forwards}
+ .water{position:absolute;inset:0;background:linear-gradient(#64dfec,#1bbfd7 18%,#078cbf 50%,#00578c);animation:recede 1.8s cubic-bezier(.53,.05,.32,.98) forwards}
+ .water svg{position:absolute;bottom:calc(100% - 2px);width:200%;height:120px;stroke:none;animation:swell 2s ease-in-out forwards}
+ .water svg:first-child{left:-10%;fill:#fff;opacity:1;animation-direction:reverse}
+ .water svg:nth-child(2){left:-7%;fill:#b4f5f6;bottom:calc(100% - 17px)}
+ .water svg:nth-child(3){left:-16%;fill:#64dfec;bottom:calc(100% - 32px);animation-duration:2.6s}
+ .water:after{content:'';position:absolute;inset:-44px 0 0;background:radial-gradient(circle at 25% 40%,#ffffff85 1px,transparent 2px) 0 0/73px 91px,radial-gradient(circle at 80% 50%,transparent 3px,#ffffff60 4px,transparent 5px) 0 0/117px 141px;mask-image:linear-gradient(black,transparent 65%);animation:drift 1.8s ease-out forwards}
+}
+@keyframes recede{0%{transform:translateY(0)}22%{transform:translateY(16%)}35%{transform:translateY(12%)}100%{transform:translateY(calc(100% + 125px))}}
+@keyframes swell{to{transform:translateX(-40%)}}
+@keyframes drift{to{background-position:22px -105px,-17px -64px}}
+@keyframes clear{100%{visibility:hidden}}
+small{font-size:2.65cqw;letter-spacing:.22em;font-weight:bold}
 small:before,small:after{content:'✦';margin:0 10px}
-h1{font:normal 13cqw/1 Georgia,'Times New Roman',serif;letter-spacing:-.055em;margin:2cqw 0;color:#093c69}
+h1{font:normal 13cqw/1 Georgia,'Times New Roman',serif;letter-spacing:-.055em;margin:2cqw 0}
 .duration{font-size:3.4cqw;letter-spacing:.04em}
 section{position:relative;margin-top:-9cqw;border-radius:28px 28px 0 0;background:white;padding:21px 5.5cqw 32px}
 nav{display:flex;background:#edf5fc;padding:4px;border-radius:30px}
@@ -40,8 +56,18 @@ footer{text-align:center;font-size:12px;margin-top:20px}
 </style>
 </head>
 <body>
+<div class="tide" aria-hidden="true">
+ <div class="water">
+  <svg viewBox="0 0 800 120" preserveAspectRatio="none"><path id="crest" d="M0 60 Q65 2 143 43 T300 60 T460 37 T623 65 T800 39 V120 H0Z"/></svg>
+  <svg viewBox="0 0 800 120" preserveAspectRatio="none"><use href="#crest"/></svg>
+  <svg viewBox="0 0 800 120" preserveAspectRatio="none"><use href="#crest"/></svg>
+ </div>
+</div>
 <main>
-<header><small>NEW YEAR GETAWAY</small><h1>Port Dickson</h1><div class="duration">2 Days &nbsp;·&nbsp; 1 Night</div></header>
+<header>
+<img alt="" fetchpriority="high" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=1200&amp;h=905&amp;q=85"
+ onerror="if(this.dataset.retry){this.onerror=null;this.src='coast.svg'}else{this.dataset.retry='1';this.src='https://images.pexels.com/photos/457882/pexels-photo-457882.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200'}">
+<small>NEW YEAR GETAWAY</small><h1>Port Dickson</h1><div class="duration">2 Days &nbsp;·&nbsp; 1 Night</div></header>
 <section>
 <nav aria-label="Itinerary day"><button>Day 1</button><button>Day 2</button></nav>
 <h2></h2>
