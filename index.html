@@ -11,7 +11,7 @@
 <link rel="preload" href="fonts/pacifico.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 *{box-sizing:border-box}
-html{--ocean:#087495;--paper:#fff3d4;background-color:var(--ocean)}
+html{--ocean:#087495;--day-end:#fffdf7;--night-end:#fff6db;--footer:var(--day-end);background-color:var(--ocean)}
 /* The top inset scrolls away with the illustration. */
 body{margin:0;background-color:var(--ocean);color:#204d69;font:15px Arial,sans-serif}
 main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
@@ -26,7 +26,7 @@ small:before,small:after{content:'✦';margin:0 10px}
 h1{color:#ffeb00;text-shadow:none;font:400 min(12.6vw,70px)/1.42 Pacifico,cursive;margin:0 0 min(1.6vw,9px);transform:rotate(-3deg)}
 .duration{font-size:clamp(12px,3.35vw,18px);font-weight:bold}
 button b{font-size:clamp(10px,2.8vw,13px);font-weight:normal}
-section{position:relative;flex:1 0 auto;margin-top:max(-9vw,-42px);border-radius:28px 28px 0 0;background:linear-gradient(#fff3d4,#fffdf7 230px);padding:21px max(5.5vw,env(safe-area-inset-left),env(safe-area-inset-right)) calc(98px + env(safe-area-inset-bottom))}
+section{position:relative;flex:1 0 auto;margin-top:max(-9vw,-42px);border-radius:28px 28px 0 0;background:linear-gradient(#fff3d4,var(--day-end) 230px);padding:21px max(5.5vw,env(safe-area-inset-left),env(safe-area-inset-right)) calc(98px + env(safe-area-inset-bottom))}
 section>*{max-width:640px;margin-inline:auto}
 nav{position:relative;isolation:isolate;display:flex;background:#ffffff;padding:4px;border-radius:30px;box-shadow:0 4px 12px #82445616}
 nav button{height:50px;font-size:clamp(17px,4.8vw,20px)}
@@ -100,7 +100,7 @@ html:has(dialog[open]){overflow:hidden}
 @media (prefers-reduced-motion:no-preference){
  #viewer[open] img{animation:rise .25s ease-out}
 }
-html.night{--ocean:#102e58;--paper:#ffd3e3}
+html.night{--ocean:#102e58;--footer:var(--night-end)}
 .midnight{position:absolute;inset:0;background:#102e58;z-index:-1;pointer-events:none;opacity:0}
 .midnight:before{content:"";position:absolute;bottom:0;left:0;width:100%;height:min(85.23vw,475px);background:url(midnight.svg?v=6) center/100% 100%}
 .show{position:absolute;width:min(100%,557.33px);aspect-ratio:440/375;bottom:0;left:50%;transform:translateX(-50%)}
@@ -122,7 +122,7 @@ h1 .greeting{position:absolute;inset:0;opacity:0;width:6.35em;height:auto;color:
 .night .jiayi{right:27%}
 .night .friend span{top:74%}
 section{isolation:isolate}
-section:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:linear-gradient(#ffd3e3,#ffe4e7 32%,#fff1eb 70%,#fff6db);opacity:0;pointer-events:none}
+section:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:linear-gradient(#ffd3e3,#ffe4e7 32%,#fff1eb 65%,var(--night-end) calc(100% - 98px - env(safe-area-inset-bottom,0px)));opacity:0;pointer-events:none}
 .night section:before{opacity:1}
 @media(prefers-reduced-motion:no-preference){section:before{transition:opacity .25s ease}}
 .night section{color:#183956}
@@ -156,8 +156,9 @@ section:before{content:"";position:absolute;inset:0;border-radius:inherit;z-inde
  52%,100%{opacity:0;transform:scale(1.1)}
 }
 html{scroll-padding-block:calc(8px + env(safe-area-inset-top,0px)) calc(92px + env(safe-area-inset-bottom))}
-.prep,.sheet{background:#fffdf7}
+.sheet{background:var(--day-end)}
 .prep{
+ background:var(--footer);
  position:fixed;inset:auto 0 0;z-index:3;display:flex;align-items:center;justify-content:center;
  box-shadow:0 -4px 20px #153e5812;border-top:1px solid #204d691a;
  padding:9px max(2vw,env(safe-area-inset-left),env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom));
@@ -436,32 +437,12 @@ function pauseBeach(duration){
 }
 const page=document.documentElement
 const themeColor=document.querySelector('meta[name="theme-color"]')
-const itinerary=document.querySelector('section')
+// Use the artwork for browser tint without pinning a strip above the page.
 function syncTheme(){
- const color=page.classList.contains('reading')?'--paper':'--ocean'
- themeColor.content=getComputedStyle(page).getPropertyValue(color).trim()
+ themeColor.content=getComputedStyle(page).getPropertyValue('--ocean').trim()
 }
-let readingAt=Infinity
-function syncScrollTheme(){
- const reading=window.scrollY>=readingAt
- if(page.classList.contains('reading')===reading) return
- page.classList.toggle('reading',reading)
- syncTheme()
-}
-function measureEdges(){
- readingAt=itinerary.offsetTop-parseFloat(getComputedStyle(document.querySelector("header")).marginTop)
- syncScrollTheme()
-}
-new ResizeObserver(measureEdges).observe(document.querySelector('header'))
-window.addEventListener('resize',measureEdges)
-window.addEventListener('pageshow',()=>{
- measureEdges()
- syncTheme()
-})
-window.addEventListener('scroll',()=>{
- syncScrollTheme()
- pauseBeach(180)
-},{passive:true})
+window.addEventListener('pageshow',syncTheme)
+window.addEventListener('scroll',()=>pauseBeach(180),{passive:true})
 const large=viewer.querySelector('img')
 viewer.onclick=()=>viewer.close()
 viewer.onclose=()=>{large.removeAttribute('src');syncBeach()}
