@@ -92,7 +92,7 @@ h1 text{font:100px Pacifico,cursive}
 <body>
 <main>
 <header>
-<object data="summer.svg?v=4" type="image/svg+xml" tabindex="-1" aria-hidden="true"></object>
+<object data="summer.svg?v=5" type="image/svg+xml" tabindex="-1" aria-hidden="true"></object>
 <div class="friends">
  <button class="friend penny" data-animal="penny" aria-label="Play with Penny the dog"><span>Penny</span></button>
  <button class="friend jiayi" data-animal="jiayi" aria-label="Play with Jia Yi the cat"><span>Jia Yi</span></button>
@@ -130,7 +130,6 @@ const beach=document.querySelector('header object')
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
 document.querySelectorAll('.friend').forEach(button=>{
  const label=button.querySelector('span')
- let resetFace
  button.onclick=()=>{
   label.getAnimations().forEach(animation=>animation.cancel())
   const rest={opacity:1,transform:'none'}
@@ -141,9 +140,20 @@ document.querySelectorAll('.friend').forEach(button=>{
   ],1600)
   const friend=beach.contentDocument?.getElementById(button.dataset.animal)
   if(!friend) return
-  clearTimeout(resetFace)
-  friend.classList.add('happy')
-  resetFace=setTimeout(()=>friend.classList.remove('happy'),1450)
+  if(reducedMotion.matches) return
+  function gesture(selector,frames,duration){
+   const part=friend.querySelector(selector)
+   part.getAnimations().forEach(animation=>animation.cancel())
+   part.animate(frames,duration)
+  }
+  const turns=angles=>angles.map(angle=>({transform:`rotate(${angle}deg)`,easing:'ease-in-out'}))
+  if(friend.id==='penny'){
+   gesture('.ear-left',turns([0,42,4,32,-4,0]),900)
+   gesture('.ear-right',turns([0,-42,-4,-32,4,0]),950)
+  }else{
+   gesture('.paw',turns([0,-65,-137,-96,-137,-96,-137,-65,0]),1400)
+   gesture('.pads',[{opacity:0},{opacity:1,offset:.22},{opacity:1,offset:.78},{opacity:0}],1400)
+  }
  }
 })
 const icons={
