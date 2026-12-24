@@ -24,7 +24,7 @@ small:before,small:after{content:'✦';margin:0 10px}
 h1{color:#ffeb00;text-shadow:none;font:400 min(12.6vw,70px)/1.42 Pacifico,cursive;margin:0 0 min(1.6vw,9px);transform:rotate(-3deg)}
 .duration{font-size:clamp(12px,3.35vw,18px);font-weight:bold}
 button b{font-size:clamp(10px,2.8vw,13px);font-weight:normal}
-section{position:relative;flex:1;margin-top:max(-9vw,-42px);border-radius:28px 28px 0 0;background:linear-gradient(#fff3d4,#fffdf7 230px);padding:21px max(5.5vw,env(safe-area-inset-left),env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom))}
+section{position:relative;flex:1;margin-top:max(-9vw,-42px);border-radius:28px 28px 0 0;background:linear-gradient(#ffd3e3,#ffe8de 28%,#fff4cc 70%,#ffefaf);padding:21px max(5.5vw,env(safe-area-inset-left),env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom))}
 section>*{max-width:640px;margin-inline:auto}
 nav{position:relative;isolation:isolate;display:flex;background:#ffffff;padding:4px;border-radius:30px}
 button{cursor:pointer;border:none;background:none;color:#50718c;font:bold 15px Arial;flex:1;display:flex;justify-content:center;align-items:center;gap:clamp(5px,1.7vw,9px);height:43px;border-radius:25px}
@@ -92,9 +92,9 @@ details.closing summary>svg{transform:none}
 [data-place] .credit{font-size:11px;line-height:1.4;color:#536f82;overflow-wrap:anywhere}
 html:has(#viewer[open]){overflow:hidden}
 #viewer{border:0;background:#041e2af7;color:white;max-width:none;max-height:none;width:100%;height:100%;padding:env(safe-area-inset-top) 0 max(16px,env(safe-area-inset-bottom));cursor:pointer}
-#viewer[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:15px}
-#viewer img{width:100%;height:100%;object-fit:contain}
-#viewer button{margin:auto;background:#ffffff20;color:white;padding:0 22px;height:48px}
+#viewer[open]{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+#viewer img{width:auto;height:auto;max-width:100%;max-height:calc(100% - 58px);object-fit:contain}
+#viewer button{flex:none;margin:0;background:#ffffff20;color:white;padding:0 22px;height:48px}
 @media (prefers-reduced-motion:no-preference){
  #viewer[open] img{animation:rise .25s ease-out}
 }
@@ -116,8 +116,6 @@ h1 .greeting{position:absolute;inset:0;opacity:0;width:6.35em;height:auto;color:
 .night .jiayi{right:27%}
 .night .friend span{top:74%}
 section{isolation:isolate}
-section:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:linear-gradient(#c3e5fa,#e6f5ff 170px,#f7fcff 385px,#fffaf1 640px);opacity:0}
-.night section:before{opacity:1}
 .night section{color:#183956}
 .night nav:before{background:#ffbcd6;box-shadow:none}
 .night section nav button[aria-pressed=true]{color:#551832}
@@ -130,7 +128,6 @@ section:before{content:"";position:absolute;inset:0;border-radius:inherit;z-inde
 .night details+details{border-color:#d4e5ef}
 .night header{text-shadow:0 1px 4px #102e58}
 @media (prefers-reduced-motion:no-preference){
- section:before{transition:opacity .25s ease}
  .midnight{transition:opacity .55s ease}
  h1 svg{transition:opacity .22s ease}
  .night .greeting,html:not(.night) h1 svg{transition-delay:.22s}
@@ -362,22 +359,10 @@ const large=viewer.querySelector('img')
 viewer.onclick=()=>viewer.close()
 viewer.onclose=()=>{large.removeAttribute('src');syncBeach()}
 
-const illustrations={
- [hotel]:'hotel',
- 'Pantai Cahaya Negeri':'cahaya',
- 'Pantai Saujana':'saujana',
- 'Dedaun Restaurant':'dedaun',
- 'Port Dickson Waterfront':'waterfront',
- 'ZUS Coffee':'coffee',
- 'Tanjung Tuan Lighthouse':'lighthouse',
- 'Barbosa Cove':'cove',
- '椰树下玉记面馆 Coconut Bay':'noodles',
- '好运面包王 Lucky King Bun':'bun'
-}
 const searches={
  [hotel]:'"The Best Location" "Port Dickson"',
- 'Pantai Cahaya Negeri':'"Cahaya Negeri"',
- 'Pantai Saujana':'"Pantai Saujana"',
+ 'Pantai Cahaya Negeri':'"Cahaya Negeri" OR "Cahaya Negara Beach"',
+ 'Pantai Saujana':'"Pantai Saujana" OR "Saujana Beach" "Port Dickson"',
  'Dedaun Restaurant':'"Dedaun" "Port Dickson"',
  'Port Dickson Waterfront':'"PD Waterfront" OR "Port Dickson Waterfront" OR "Waterfront Port Dickson"',
  'ZUS Coffee':'"ZUS Coffee" "Port Dickson"',
@@ -388,10 +373,26 @@ const searches={
 }
 const photos=new Map()
 async function findPhoto(place){
+ // Also look up the lighthouse by its English article title.
+ if(place==='Tanjung Tuan Lighthouse'){
+  try{
+   const res=await fetch('https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1&prop=pageimages&piprop=name&titles=Cape_Rachado_Lighthouse',{signal:AbortSignal.timeout(3000)})
+   const filename=(await res.json()).query?.pages?.[0]?.pageimage
+   if(filename){
+    const photo=await commonsPhoto({titles:'File:'+filename})
+    if(photo) return photo
+   }
+  }catch{}
+ }
+ return commonsPhoto({
+  generator:'search',gsrnamespace:'6',gsrlimit:'5',
+  gsrsearch:'('+searches[place]+') filetype:bitmap'
+ })
+}
+async function commonsPhoto(query){
  const params=new URLSearchParams({
   origin:'*',action:'query',format:'json',formatversion:'2',
-  generator:'search',gsrnamespace:'6',gsrlimit:'5',
-  gsrsearch:'('+searches[place]+') filetype:bitmap',
+  ...query,
   prop:'imageinfo',iiprop:'url|extmetadata|mime',iiurlwidth:'1280',
   iiextmetadatafilter:'Artist|LicenseShortName'
  })
@@ -417,31 +418,28 @@ async function showPhoto(container,place){
  link.target='_blank'
  link.rel='noopener'
  link.href='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(place+' Port Dickson Malaysia')
- const thumb=document.createElement('button')
- thumb.className='thumbnail'
- thumb.setAttribute('aria-label','Enlarge image of '+place)
- thumb.innerHTML=icon('expand')
- const image=new Image()
- image.src='places.svg#'+illustrations[place]
- image.alt=place+' · Illustration'
- thumb.prepend(image)
- thumb.onclick=()=>{
-  large.src=image.src
-  large.alt=image.alt
-  viewer.showModal()
-  syncBeach()
- }
- link.textContent='Illustration · Search photos of '+place
- container.append(thumb,link)
+ link.textContent='Search photos of '+place
+ container.append(link)
  try{
   if(!photos.has(place)) photos.set(place,findPhoto(place))
   const photo=await photos.get(place)
   if(!photo) return
-  const loaded=new Image()
-  loaded.src=photo.src
-  await loaded.decode()
-  image.src=loaded.src
+  const image=new Image()
+  image.src=photo.src
   image.alt=place
+  await image.decode()
+  const thumb=document.createElement('button')
+  thumb.className='thumbnail'
+  thumb.setAttribute('aria-label','Enlarge photo of '+place)
+  thumb.innerHTML=icon('expand')
+  thumb.prepend(image)
+  thumb.onclick=()=>{
+   large.src=image.src
+   large.alt=image.alt
+   viewer.showModal()
+   syncBeach()
+  }
+  container.prepend(thumb)
   link.href=photo.url
   link.textContent=photo.credit
   link.className='credit'
