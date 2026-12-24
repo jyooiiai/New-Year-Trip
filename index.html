@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Port Dickson · New Year Getaway</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e9f3fa;color:#103558;font:15px Arial,sans-serif}
+main{max-width:460px;margin:auto;background:white;min-height:100vh;container-type:inline-size}
+header{aspect-ratio:440/332;background:url(coast.svg) center/cover;text-align:center;padding-top:7cqw}
+small{font-size:2.65cqw;letter-spacing:.22em;font-weight:bold;color:#185886}
+small:before,small:after{content:'✦';margin:0 10px}
+h1{font:normal 13cqw/1 Georgia,'Times New Roman',serif;letter-spacing:-.055em;margin:2cqw 0;color:#093c69}
+.duration{font-size:3.4cqw;letter-spacing:.04em}
+section{position:relative;margin-top:-9cqw;border-radius:28px 28px 0 0;background:white;padding:21px 5.5cqw 32px}
+nav{display:flex;background:#edf5fc;padding:4px;border-radius:30px}
+button{cursor:pointer;border:none;background:none;color:#50718c;font:bold 15px Arial;flex:1;display:flex;justify-content:center;align-items:center;gap:9px;height:43px;border-radius:25px}
+button[aria-pressed=true]{background:#166abe;color:white;box-shadow:0 3px 7px #1865ac31}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+h2{font:normal 28px Georgia,serif;letter-spacing:-.04em;margin:26px 0 17px;display:flex;align-items:center;gap:12px}
+h2 svg{color:#5aace2;width:31px;height:26px}
+details{position:relative;padding-left:54px}
+details:not(:last-child):before{content:'';position:absolute;left:20px;top:30px;bottom:-19px;border-left:2px dotted #c4dff4}
+details+details{border-top:1px solid #e8eff5}
+summary{list-style:none;cursor:pointer;padding:17px 19px 18px 0;position:relative}
+summary::-webkit-details-marker{display:none}
+i{position:absolute;left:-54px;top:20px;background:#eaf5ff;border-radius:100%;width:42px;height:42px;display:grid;place-items:center;color:#126abd}
+i svg{width:23px;height:23px}
+time{display:block;font-size:12px;font-weight:bold;letter-spacing:.055em;color:#166abe}
+strong{display:block;margin:5px 0;font-size:17px;letter-spacing:-.025em}
+span,p,footer{font-size:14px;line-height:1.5;color:#60768b}
+summary>svg{position:absolute;right:0;top:42%;color:#64829c;width:18px}
+[open] summary>svg{transform:rotate(180deg)}
+p{margin:-4px 0 8px}
+a{display:flex;align-items:center;gap:6px;color:#1368b6;text-decoration:none;min-height:44px;font-size:14px}
+a svg{width:17px}
+article{padding-bottom:14px}
+footer{text-align:center;font-size:12px;margin-top:20px}
+</style>
+</head>
+<body>
+<main>
+<header><small>NEW YEAR GETAWAY</small><h1>Port Dickson</h1><div class="duration">2 Days &nbsp;·&nbsp; 1 Night</div></header>
+<section>
+<nav aria-label="Itinerary day"><button>Day 1</button><button>Day 2</button></nav>
+<h2></h2>
+<div id="plan"></div>
+<footer>Times are approximate · Malaysia time (MYT)</footer>
+</section>
+</main>
+<script>
+const icons={
+ sunset:'M2 17h20M5 21h14M6 17a6 6 0 0 1 12 0M12 8V5M3 9l2 2M21 9l-2 2M2 14h1M21 14h1',
+ sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
+ wave:'M2 9q2.5-3 5 0t5 0 5 0 5 0M2 15q2.5-3 5 0t5 0 5 0 5 0',
+ down:'M6 9l6 6 6-6',
+ pin:'M20 10q0 5-8 12-8-7-8-12a8 8 0 0 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ meal:'M4 3v6q3 5 6 0V3M7 3v18M19 21V3q-5 2-5 11h5',
+ bed:'M2 20V5m0 12h20v3m0-3v-5q0-3-3-3h-7v8M9 11a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+ stars:'M9 4Q9 12 2 13Q9 14 9 22Q10 14 16 13Q10 12 9 4ZM18 2q0 5-4 5 4 1 4 5 0-4 4-5-4 0-4-5Z',
+ cup:'M3 9h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 10h2a3 3 0 0 1 0 6h-2M6 3v2m4-3v3m4-2v2',
+ hill:'M2 20L10 5l5 9 3-5 5 11ZM7 11l3 2 3-2'
+}
+const icon=name=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[name]}"/></svg>`
+const days=[
+ [
+ ['sunset','5:00 – 6:00 PM','Sunset by the beach','Pantai Cahaya Negeri','Arrive between 5 and 6 and head straight to the sand. Pack a mat and fruit for a picnic. If you prefer Pantai Saujana, choose it instead so you can settle in before sunset.',['Pantai Cahaya Negeri','Pantai Saujana']],
+ ['meal','7:45 PM','Dinner','Dedaun Restaurant','Head over after sunset. Check holiday hours and book ahead for New Year’s Eve. Leave time for the drive back to your hotel.',['Dedaun Restaurant']],
+ ['bed','9:15 PM','Hotel check-in','Rest & freshen up','Confirm late check-in before you leave home. Take a break, touch up your makeup and charge your phone before heading out.'],
+ ['stars','10:45 PM','New Year’s countdown','Port Dickson Waterfront','Allow extra time for traffic. Pick a meeting point by the promenade and welcome the new year together. Check local announcements for any events.',['Port Dickson Waterfront']]
+ ],
+ [
+ ['bed','8:00 AM','Hotel check-out','Pack up & hit the road','Pack the night before and keep water, sunscreen and walking shoes within reach.'],
+ ['cup','8:20 AM','Morning coffee','ZUS Coffee','Grab a drink and a light breakfast before the walk. Choose a branch along your route.',['ZUS Coffee']],
+ ['hill','9:15 AM','Coastal walk','Tanjung Tuan','Follow the lighthouse trail at an easy pace. Allow about 90 minutes for the return walk and photo stops. Check trail access and skip the hike in heavy rain.',['Tanjung Tuan Lighthouse']],
+ ['cup','11:15 AM','Coffee by the sea','Barbosa Cove','Cool down over an iced coffee and share a snack. Check opening hours before driving over.',['Barbosa Cove']],
+ ['meal','12:30 PM','Local lunch','Coconut Bay or Lucky King Bun','Try 椰树下玉记面馆 near Coconut Bay for noodles, or share the signature curry chicken bun (咖喱鸡面包) at 好运面包王.',['椰树下玉记面馆 Coconut Bay','好运面包王 Lucky King Bun']]
+ ]
+]
+const buttons=document.querySelectorAll('button')
+buttons.forEach((button,i)=>{
+ button.insertAdjacentHTML('afterbegin',icon(i?'sun':'sunset'))
+ button.onclick=()=>{
+  buttons.forEach(b=>b.setAttribute('aria-pressed',b===button))
+  document.querySelector('h2').innerHTML=(i?'A coastal morning':'Arrival & sunset')+icon('wave')
+  document.querySelector('#plan').innerHTML=days[i].map(([symbol,time,title,place,note,maps=[]])=>
+   `<details><summary><i>${icon(symbol)}</i><time>${time}</time><strong>${title}</strong><span>${place}</span>${icon('down')}</summary>
+   <article><p>${note}</p>${maps.map(name=>`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name+', Port Dickson, Malaysia')}">${icon('pin')}${name} ↗</a>`).join('')}</article></details>`).join('')
+ }
+})
+buttons[0].click()
+</script>
+</body>
+</html>
