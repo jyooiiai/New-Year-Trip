@@ -166,11 +166,10 @@ html{scroll-padding-block:calc(80px + env(safe-area-inset-top)) calc(92px + env(
 }
 .prep{
  position:fixed;inset:auto 0 0;z-index:3;display:flex;align-items:center;justify-content:center;
- background:var(--end);box-shadow:0 -4px 20px #153e5812;border-top:1px solid #204d691a;
+ background:#fffdf7;box-shadow:0 -4px 20px #153e5812;border-top:1px solid #204d691a;
  padding:9px max(2vw,env(safe-area-inset-left),env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom));
  --accent:#087c87
 }
-.night .prep,.night .sheet{--accent:#215f8e}
 .prep button{
  display:grid;grid-template-columns:auto auto auto;grid-template-rows:auto auto;
  gap:3px clamp(6px,2.2vw,12px);align-content:center;justify-content:center;
@@ -183,7 +182,6 @@ html{scroll-padding-block:calc(80px + env(safe-area-inset-top)) calc(92px + env(
 .prep em{grid-area:2/2;font:normal 12px Arial;color:#506878}
 html:has(.sheet[open]){overflow:hidden}
 .sheet{--accent:#126e79;border:none;border-radius:28px 28px 0 0;margin:auto auto 0;width:min(100%,580px);max-width:none;max-height:86dvh;padding:0 22px calc(24px + env(safe-area-inset-bottom));color:#204d69;background:#fffdf7;overscroll-behavior:contain}
-.night .sheet{background:#f5fbff}
 .sheet::backdrop{background:#092d4e80}
 .sheet form{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:inherit;padding:13px 0;z-index:1}
 .sheet h2{margin:0}
@@ -276,7 +274,7 @@ html:has(.sheet[open]){overflow:hidden}
 </main>
 <div class="prep" role="group" aria-label="Trip essentials">
  <button aria-haspopup="dialog" aria-controls="packing">Packing list<em id="packed-summary"></em></button>
- <button aria-haspopup="dialog" aria-controls="safety">Safety tips<em>Beach &amp; trail</em></button>
+ <button aria-haspopup="dialog" aria-controls="safety">Travel tips<em>Beach &amp; trail</em></button>
 </div>
 
 <dialog class="sheet" id="packing" aria-labelledby="packing-title">
@@ -287,7 +285,7 @@ html:has(.sheet[open]){overflow:hidden}
  <div id="checklist"></div>
 </dialog>
 <dialog class="sheet" id="safety" aria-labelledby="safety-title">
- <form method="dialog"><h2 id="safety-title">Safety tips</h2><button autofocus aria-label="Close safety tips"></button></form>
+ <form method="dialog"><h2 id="safety-title">Travel tips</h2><button autofocus aria-label="Close travel tips"></button></form>
  <div class="daylight">
   <figure>
    <figcaption>Sunset</figcaption>
