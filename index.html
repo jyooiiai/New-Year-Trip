@@ -41,8 +41,8 @@ details:not(:last-child):before{content:'';position:absolute;left:20px;top:30px;
 details+details{border-top:1px solid #dceff9}
 summary{list-style:none;cursor:pointer;padding:17px 19px 18px 0;position:relative}
 summary::-webkit-details-marker{display:none}
-i{position:absolute;left:-54px;top:20px;background:#d9f7f3;border-radius:100%;width:42px;height:42px;display:grid;place-items:center;color:#137f8f}
-i svg{width:23px;height:23px}
+summary i{position:absolute;left:-54px;top:20px;background:#d9f7f3;border-radius:100%;width:42px;height:42px;display:grid;place-items:center;color:#137f8f}
+summary i svg{width:23px;height:23px}
 time{display:block;font-size:12px;font-weight:bold;letter-spacing:.055em;color:#077582}
 summary strong{display:block;margin:5px 0;font:normal 21px Georgia,serif;letter-spacing:-.025em}
 span,p{font-size:14px;line-height:1.5;color:#536f82}
@@ -126,7 +126,7 @@ section:before{content:"";position:absolute;inset:0;border-radius:inherit;z-inde
 .night section :is(span,p,.credit,nav button){color:#49637a}
 .night section :is(time,a){color:#963557}
 .night h2 svg,.night summary>svg{color:#ad446a}
-.night details i{background:#ffc8da;color:#92294e}
+.night summary i{background:#ffc8da;color:#92294e}
 .night details:before{border-color:#e68ca6}
 .night details+details{border-color:#c0607c38}
 .night header{text-shadow:0 1px 4px #102e58}
