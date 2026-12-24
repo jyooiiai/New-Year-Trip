@@ -24,12 +24,15 @@ small:before,small:after{content:'✦';margin:0 10px}
 h1{color:#ffeb00;text-shadow:none;font:400 min(12.6vw,70px)/1.42 Pacifico,cursive;margin:0 0 min(1.6vw,9px);transform:rotate(-3deg)}
 .duration{font-size:clamp(12px,3.35vw,18px);font-weight:bold}
 button b{font-size:clamp(10px,2.8vw,13px);font-weight:normal}
-section{position:relative;flex:1;margin-top:max(-9vw,-42px);border-radius:28px 28px 0 0;background:linear-gradient(#ffd3e3,#ffe8de 28%,#fff4cc 70%,#ffefaf);padding:21px max(5.5vw,env(safe-area-inset-left),env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom))}
+section{position:relative;flex:1;margin-top:max(-9vw,-42px);border-radius:28px 28px 0 0;background:linear-gradient(#fff3d4,#fffdf7 230px);padding:21px max(5.5vw,env(safe-area-inset-left),env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom))}
 section>*{max-width:640px;margin-inline:auto}
-nav{position:relative;isolation:isolate;display:flex;background:#ffffff;padding:4px;border-radius:30px}
+nav{position:relative;isolation:isolate;display:flex;background:#ffffff;padding:4px;border-radius:30px;box-shadow:0 4px 12px #82445616}
+nav button{height:50px;font-size:clamp(17px,4.8vw,20px)}
+nav button b{font-size:clamp(11px,3vw,13px)}
+nav button svg{width:24px;height:24px}
 button{cursor:pointer;border:none;background:none;color:#50718c;font:bold 15px Arial;flex:1;display:flex;justify-content:center;align-items:center;gap:clamp(5px,1.7vw,9px);height:43px;border-radius:25px}
 button[aria-pressed=true]{color:#115363}
-nav:before{content:'';position:absolute;inset:4px auto 4px 4px;width:calc(50% - 4px);border-radius:25px;z-index:-1;background:#83e4dc;box-shadow:0 3px 7px #67b6e634}
+nav:before{content:'';position:absolute;inset:4px auto 4px 4px;width:calc(50% - 4px);border-radius:25px;z-index:-1;background:#60dfd3;box-shadow:0 3px 7px #67b6e634}
 svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 h2{font:normal 28px Georgia,serif;letter-spacing:-.04em;margin:26px auto 17px;display:flex;align-items:center;gap:12px}
 h2 svg{color:#28b9ba;width:31px;height:26px}
@@ -116,8 +119,11 @@ h1 .greeting{position:absolute;inset:0;opacity:0;width:6.35em;height:auto;color:
 .night .jiayi{right:27%}
 .night .friend span{top:74%}
 section{isolation:isolate}
+section:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:linear-gradient(#ffd3e3,#ffe8de 28%,#fff4cc 70%,#ffefaf);opacity:0;pointer-events:none}
+.night section:before{opacity:1}
+@media(prefers-reduced-motion:no-preference){section:before{transition:opacity .25s ease}}
 .night section{color:#183956}
-.night nav:before{background:#ffbcd6;box-shadow:none}
+.night nav:before{background:#ff9dc5;box-shadow:none}
 .night section nav button[aria-pressed=true]{color:#551832}
 .night section :is(span,p,.credit,nav button){color:#49637a}
 .night section :is(time,a){color:#16638a}
@@ -148,10 +154,13 @@ section{isolation:isolate}
  24%{opacity:1;transform:scale(.96)}
  52%,100%{opacity:0;transform:scale(1.1)}
 }
-.prep{display:flex;margin-top:9px;gap:9px;--accent:#126e79}
-.night .prep,.night .sheet{--accent:#215f8e}
-.prep button{color:var(--accent);background:#ffffffad;font-size:14px;min-height:44px}
-.prep svg{width:19px}
+.prep{display:flex;margin-top:13px;gap:10px;--accent:#126e79;--tint:#d7f7f3}
+.night .prep button{border-color:#e5bfbb}
+.night .prep,.night .sheet{--accent:#215f8e;--tint:#e1efff}
+.prep button{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;gap:2px clamp(5px,2vw,10px);align-content:center;text-align:left;color:#204d69;background:#fffcfa;border:1px solid #e1cdae;border-radius:15px;padding:0 clamp(6px,2.5vw,14px);height:54px;font-size:clamp(13px,3.6vw,15px);box-shadow:0 2px 3px #8244560c}
+.prep svg{grid-row:1/3;width:clamp(27px,8.5vw,36px);height:auto;padding:5px;border-radius:50%;color:var(--accent);background:var(--tint)}
+.prep button:after{content:"";grid-area:1/3/3/4;border:solid var(--accent);border-width:0 1.6px 1.6px 0;width:6px;height:6px;transform:rotate(-45deg)}
+.prep em{grid-area:2/2;font:normal 11px Arial;color:#506878}
 .prep+h2{margin-top:19px}
 html:has(.sheet[open]){overflow:hidden}
 .sheet{--accent:#126e79;border:none;border-radius:28px 28px 0 0;margin:auto auto 0;width:min(100%,580px);max-width:none;max-height:86dvh;padding:0 22px calc(24px + env(safe-area-inset-bottom));color:#204d69;background:#fffdf7;overscroll-behavior:contain}
@@ -230,8 +239,8 @@ html:has(.sheet[open]){overflow:hidden}
 <section>
 <nav aria-label="Itinerary day"><button>Day 1 <b>31 Dec</b></button><button>Day 2 <b>1 Jan</b></button></nav>
 <div class="prep">
- <button aria-haspopup="dialog" aria-controls="packing">Packing list</button>
- <button aria-haspopup="dialog" aria-controls="safety">Safety tips</button>
+ <button aria-haspopup="dialog" aria-controls="packing">Packing list<em id="packed-summary"></em></button>
+ <button aria-haspopup="dialog" aria-controls="safety">Safety tips<em>Beach &amp; trail</em></button>
 </div>
 <h2></h2>
 <div id="plan"></div>
@@ -548,6 +557,7 @@ progress.max=checklist.querySelectorAll('input').length
 function updatePacking(){
  const checked=Array.from(checklist.querySelectorAll(':checked'),box=>box.value)
  progress.value=checked.length
+ document.querySelector('#packed-summary').textContent=checked.length===progress.max?'All packed!':checked.length+'/'+progress.max+' packed'
  document.querySelector('#count').textContent=checked.length===progress.max?'All packed!':checked.length+' of '+progress.max+' packed'
  return checked
 }
