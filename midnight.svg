@@ -2,7 +2,7 @@
 <svg viewBox="0 0 440 375" overflow="visible">
 <defs>
  <linearGradient id="sky" x2="0" y2="1">
-  <stop stop-color="#195780"/><stop offset=".57" stop-color="#2778a8"/><stop offset=".88" stop-color="#76c7df"/><stop offset="1" stop-color="#ffc59e"/>
+  <stop stop-color="#195780"/><stop offset=".57" stop-color="#2778a8"/><stop offset=".76" stop-color="#79cbe5"/><stop offset=".93" stop-color="#ffbdb9"/><stop offset="1" stop-color="#ffc59e"/>
  </linearGradient>
  <linearGradient id="water" x2="0" y2="1">
   <stop stop-color="#257fab"/><stop offset="1" stop-color="#59c6cb"/>
