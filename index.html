@@ -3,25 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#bde8fc">
+<meta name="theme-color" content="#208eb0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Port Dickson · New Year Getaway</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f9fdff;color:#204d69;font:15px Arial,sans-serif}
+body{margin:0;background:#fffdf7;color:#204d69;font:15px Arial,sans-serif}
 main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
-header{height:calc(min(75.45vw,420px) + env(safe-area-inset-top));flex:none;position:relative;isolation:isolate;overflow:hidden;background:#63b6df;color:white;text-align:center;padding-top:calc(min(9vw,64px) + env(safe-area-inset-top));text-shadow:0 2px 8px #00325280}
-header img,header:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-header:after{content:'';z-index:-1;background:linear-gradient(#18577d92,#1976a44d 40%,transparent 76%)}
+header{height:calc(min(75.45vw,420px) + env(safe-area-inset-top));flex:none;position:relative;isolation:isolate;overflow:hidden;background:#208eb0;color:white;text-align:center;padding-top:calc(min(8vw,48px) + env(safe-area-inset-top));text-shadow:0 2px 8px #00325280}
+header img{position:absolute;bottom:0;left:0;width:100%;height:min(75.45vw,420px);z-index:-2}
 .tide{display:none}
 @media (prefers-reduced-motion:no-preference){
  .tide{display:block;position:fixed;inset:0;z-index:5;overflow:hidden;pointer-events:none;animation:clear 1.85s forwards}
- .water{position:absolute;inset:0;background:linear-gradient(#c7f0ff,#a9e4ff 18%,#8cd3fa 50%,#69b9ef);animation:recede 1.8s cubic-bezier(.53,.05,.32,.98) forwards}
+ .water{position:absolute;inset:0;background:linear-gradient(#adeedf,#69dfd7 18%,#40c8cb 50%,#2196b7);animation:recede 1.8s cubic-bezier(.53,.05,.32,.98) forwards}
  .water svg{position:absolute;bottom:calc(100% - 2px);width:200%;height:120px;stroke:none;animation:swell 2s ease-in-out forwards}
  .water svg:first-child{left:-10%;fill:#fff;opacity:1;animation-direction:reverse}
- .water svg:nth-child(2){left:-7%;fill:#e4f8ff;bottom:calc(100% - 17px)}
- .water svg:nth-child(3){left:-16%;fill:#c7f0ff;bottom:calc(100% - 32px);animation-duration:2.6s}
+ .water svg:nth-child(2){left:-7%;fill:#e1fff4;bottom:calc(100% - 17px)}
+ .water svg:nth-child(3){left:-16%;fill:#adeedf;bottom:calc(100% - 32px);animation-duration:2.6s}
  .water:after{content:'';position:absolute;inset:-44px 0 0;background:radial-gradient(circle at 25% 40%,#ffffff85 1px,transparent 2px) 0 0/73px 91px,radial-gradient(circle at 80% 50%,transparent 3px,#ffffff60 4px,transparent 5px) 0 0/117px 141px;mask-image:linear-gradient(black,transparent 65%);animation:drift 1.8s ease-out forwards}
 }
 @keyframes recede{0%{transform:translateY(0)}22%{transform:translateY(16%)}35%{transform:translateY(12%)}100%{transform:translateY(calc(100% + 125px))}}
@@ -30,25 +29,27 @@ header:after{content:'';z-index:-1;background:linear-gradient(#18577d92,#1976a44
 @keyframes clear{100%{visibility:hidden}}
 small{font-size:clamp(10px,2.65vw,14px);letter-spacing:.22em;font-weight:bold}
 small:before,small:after{content:'✦';margin:0 10px}
-h1{font:normal min(13vw,76px)/1 Georgia,'Times New Roman',serif;letter-spacing:-.055em;margin:min(2vw,14px) 0}
+h1{color:#ffe366;text-shadow:0 3px #096989;font:bold italic min(13vw,76px)/1 Georgia,'Times New Roman',serif;letter-spacing:-.055em;margin:min(2vw,14px) 0}
 .duration{font-size:clamp(13px,3.4vw,18px);letter-spacing:.04em}
-section{position:relative;flex:1;margin-top:max(-9vw,-42px);border-radius:28px 28px 0 0;background:linear-gradient(#edf9ff,#f9fdff 230px);padding:21px max(5.5vw,env(safe-area-inset-left),env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom))}
+section{position:relative;flex:1;margin-top:max(-9vw,-42px);border-radius:28px 28px 0 0;background:linear-gradient(#fff3d4,#fffdf7 230px);padding:21px max(5.5vw,env(safe-area-inset-left),env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom))}
 section>*{max-width:640px;margin-inline:auto}
 nav{position:relative;isolation:isolate;display:flex;background:#ffffff;padding:4px;border-radius:30px}
 button{cursor:pointer;border:none;background:none;color:#50718c;font:bold 15px Arial;flex:1;display:flex;justify-content:center;align-items:center;gap:9px;height:43px;border-radius:25px}
-button[aria-pressed=true]{color:#134d70}
-nav:before{content:'';position:absolute;inset:4px auto 4px 4px;width:calc(50% - 4px);border-radius:25px;z-index:-1;background:#a5dfff;box-shadow:0 3px 7px #67b6e634}
+button[aria-pressed=true]{color:#115363}
+nav:before{content:'';position:absolute;inset:4px auto 4px 4px;width:calc(50% - 4px);border-radius:25px;z-index:-1;background:#83e4dc;box-shadow:0 3px 7px #67b6e634}
 svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 h2{font:normal 28px Georgia,serif;letter-spacing:-.04em;margin:26px auto 17px;display:flex;align-items:center;gap:12px}
-h2 svg{color:#69c2f3;width:31px;height:26px}
+h2 svg{color:#28b9ba;width:31px;height:26px}
 details{position:relative;padding-left:54px}
-details:not(:last-child):before{content:'';position:absolute;left:20px;top:30px;bottom:-19px;border-left:2px dotted #a6dcf7}
+details:not(:last-child):before{content:'';position:absolute;left:20px;top:30px;bottom:-19px;border-left:2px dotted #9edddc}
 details+details{border-top:1px solid #dceff9}
 summary{list-style:none;cursor:pointer;padding:17px 19px 18px 0;position:relative}
 summary::-webkit-details-marker{display:none}
-i{position:absolute;left:-54px;top:20px;background:#dcf3ff;border-radius:100%;width:42px;height:42px;display:grid;place-items:center;color:#2385ba}
+i{position:absolute;left:-54px;top:20px;background:#d9f7f3;border-radius:100%;width:42px;height:42px;display:grid;place-items:center;color:#137f8f}
+details:nth-child(3n+1) i{background:#ffedb4;color:#ab620e}
+details:nth-child(3n+2) i{background:#ffe1d7;color:#bd5043}
 i svg{width:23px;height:23px}
-time{display:block;font-size:12px;font-weight:bold;letter-spacing:.055em;color:#1173a5}
+time{display:block;font-size:12px;font-weight:bold;letter-spacing:.055em;color:#077582}
 strong{display:block;margin:5px 0;font-size:17px;letter-spacing:-.025em}
 span,p,footer{font-size:14px;line-height:1.5;color:#536f82}
 summary>svg{position:absolute;right:0;top:42%;color:#64829c;width:18px}
@@ -60,7 +61,7 @@ article{padding-bottom:14px}
 footer{text-align:center;font-size:12px;margin-top:20px}
 nav.second:before{transform:translateX(100%)}
 button,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-details[open] i{background:#b9e7ff;color:#12638f}
+details[open] i{background:#94e8dd;color:#12638f}
 @media (prefers-reduced-motion:no-preference){
  nav:before{transition:transform .4s cubic-bezier(.25,1.35,.4,1)}
  button,summary,a{transition:transform .18s,color .2s}
@@ -93,8 +94,7 @@ details[open] i{background:#b9e7ff;color:#12638f}
 </div>
 <main>
 <header>
-<img alt="" fetchpriority="high" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=1200&amp;h=905&amp;q=85"
- onerror="if(this.dataset.retry){this.onerror=null;this.src='coast.svg'}else{this.dataset.retry='1';this.src='https://images.pexels.com/photos/457882/pexels-photo-457882.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200'}">
+<img src="summer.svg" alt="">
 <small>NEW YEAR GETAWAY</small><h1>Port Dickson</h1><div class="duration">2 Days &nbsp;·&nbsp; 1 Night</div></header>
 <section>
 <nav aria-label="Itinerary day"><button>Day 1</button><button>Day 2</button></nav>
