@@ -102,9 +102,9 @@ html:has(#viewer[open]){overflow:hidden}
  .photo-frame>div{overflow:hidden}
  #viewer[open] img{animation:rise .25s ease-out}
 }
-html.night{--ocean:#195780}
-.midnight{position:absolute;inset:0;background:#195780;z-index:-1;pointer-events:none;opacity:0}
-.midnight:before{content:"";position:absolute;bottom:0;left:0;width:100%;height:min(85.23vw,475px);background:url(midnight.svg?v=4) center/100% 100%}
+html.night{--ocean:#ad375f}
+.midnight{position:absolute;inset:0;background:#ad375f;z-index:-1;pointer-events:none;opacity:0}
+.midnight:before{content:"";position:absolute;bottom:0;left:0;width:100%;height:min(85.23vw,475px);background:url(midnight.svg?v=5) center/100% 100%}
 .show{position:absolute;width:min(100%,557.33px);aspect-ratio:440/375;bottom:0;left:50%;transform:translateX(-50%)}
 .waterlight{position:absolute;inset:61.6% 0 auto;height:13.87%;background:url(reflections.svg) center/contain no-repeat}
 .watcher{position:absolute;top:52%;height:33.333%;transform-origin:50% 94%;background:center/contain no-repeat}
@@ -112,7 +112,7 @@ html.night{--ocean:#195780}
 .cat{left:47.727%;width:35.91%;background-image:url(jiayi.svg)}
 .burst{position:absolute;aspect-ratio:1;width:20%;left:2%;top:37%;background:#ffe9a1;--delay:-1.2s;-webkit-mask:url(fireworks.svg?v=3) center/contain no-repeat;mask:url(fireworks.svg?v=3) center/contain no-repeat}
 .burst+.burst{left:77%;top:38%;width:18%;background:#fff1f6;--delay:-3.6s}
-h1 .greeting{position:absolute;inset:0;opacity:0;width:6.35em;height:auto;color:#ffb2d3;filter:drop-shadow(0 3px #15537c)}
+h1 .greeting{position:absolute;inset:0;opacity:0;width:6.35em;height:auto;color:#ffe0ee;filter:drop-shadow(0 3px #93244c)}
 .night .midnight,.night .greeting{opacity:1}
 .night h1 svg:first-child{opacity:0}
 .night .friend{top:54%;width:23%;height:30%}
@@ -120,15 +120,19 @@ h1 .greeting{position:absolute;inset:0;opacity:0;width:6.35em;height:auto;color:
 .night .jiayi{right:27%}
 .night .friend span{top:74%}
 section{isolation:isolate}
-section:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:linear-gradient(#bfeaff,#eaf8ff 170px,#fff0ef 385px,#fffaf0 640px);opacity:0}
+section:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:linear-gradient(#ffcade,#ffe9f1 170px,#fff5f7 385px,#fffaf4 640px);opacity:0}
 .night section:before{opacity:1}
-.night nav:before{background:#ffccde;box-shadow:none}
-.night nav button[aria-pressed=true]{color:#263f5d}
-.night section time{color:#16668a}
-.night h2 svg{color:#e585a7}
-.night details i{background:#d9effd;color:#216e97}
-.night details[open] i{background:#bee5fb}
-.night details:before{border-color:#9acfe7}
+.night section{color:#652d44}
+.night nav:before{background:#ff9cc1;box-shadow:none}
+.night section nav button[aria-pressed=true]{color:#551832}
+.night section :is(span,p,footer,.credit,nav button){color:#785467}
+.night section :is(time,a){color:#a42355}
+.night h2 svg,.night summary>svg{color:#ca4779}
+.night details i{background:#ffd8e7;color:#af275e}
+.night details[open] i{background:#ffb9d3}
+.night details:before{border-color:#ee95b6}
+.night details+details{border-color:#f4d4df}
+.night header{text-shadow:0 1px 4px #822341}
 @media (prefers-reduced-motion:no-preference){
  section:before{transition:opacity .25s ease}
  .midnight{transition:opacity .55s ease}
@@ -434,7 +438,7 @@ buttons.forEach((button,i)=>{
   if(document.querySelector('details')) pauseBeach(560)
   night=i===1
   document.documentElement.classList.toggle('night',night)
-  document.querySelector('meta[name="theme-color"]').content=night?'#195780':'#087495'
+  document.querySelector('meta[name="theme-color"]').content=night?'#ad375f':'#087495'
   document.querySelector('h1').setAttribute('aria-label',night?'Happy New Year!':'Port Dickson')
   syncBeach()
   document.querySelector('nav').classList.toggle('second',i===1)
