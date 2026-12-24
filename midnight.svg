@@ -2,13 +2,13 @@
 <svg viewBox="0 0 440 375" overflow="visible">
 <defs>
  <linearGradient id="sky" x2="0" y2="1">
-  <stop stop-color="#ad375f"/><stop offset=".57" stop-color="#e5648f"/><stop offset=".76" stop-color="#ff97b5"/><stop offset=".93" stop-color="#ffc2b6"/><stop offset="1" stop-color="#ffc59e"/>
+  <stop stop-color="#102e58"/><stop offset=".57" stop-color="#185184"/><stop offset=".76" stop-color="#276899"/><stop offset=".93" stop-color="#4682ad"/><stop offset="1" stop-color="#6c9fbb"/>
  </linearGradient>
  <linearGradient id="water" x2="0" y2="1">
-  <stop stop-color="#5186a1"/><stop offset="1" stop-color="#91cfce"/>
+  <stop stop-color="#123e67"/><stop offset="1" stop-color="#418ca7"/>
  </linearGradient>
  <linearGradient id="sand" x2="0" y2="1">
-  <stop stop-color="#ffcf99"/><stop offset="1" stop-color="#eba77c"/>
+  <stop stop-color="#eab78b"/><stop offset="1" stop-color="#c88d7e"/>
  </linearGradient>
  <path id="star" fill="#fff5b4" d="M0-6Q1-1 5 0Q1 1 0 6Q-1 1-5 0Q-1-1 0-6"/>
  <pattern id="skyline" width="173" height="125" patternUnits="userSpaceOnUse">
@@ -21,8 +21,8 @@
 <path fill="url(#sky)" d="M-4000 0H4000V230H-4000Z"/>
 <path fill="url(#skyline)" d="M-4000 0H4000V225H-4000Z"/>
 <use href="#star" x="61" y="32"/><use href="#star" x="388" y="52"/><use href="#star" x="172" y="175"/><use href="#star" x="20" y="124"/><use href="#star" x="288" y="154"/>
-<path fill="#b9667b" d="M-4000 202H-70Q-6 196 36 211T143 221L243 227Q315 217 346 219T412 205T495 207H4000V232H-4000Z"/>
-<path fill="#81415b" d="M-4000 214H-40L10 213 46 222 86 220 123 227 300 229 346 223 379 224 430 213 452 214H4000V232H-4000Z"/>
+<path fill="#1b476b" d="M-4000 202H-70Q-6 196 36 211T143 221L243 227Q315 217 346 219T412 205T495 207H4000V232H-4000Z"/>
+<path fill="#102e50" d="M-4000 214H-40L10 213 46 222 86 220 123 227 300 229 346 223 379 224 430 213 452 214H4000V232H-4000Z"/>
 <path fill="url(#lights)" d="M-4000 225H4000V231H-4000Z"/>
 <path fill="url(#water)" d="M-4000 231H4000V292H-4000Z"/>
 <path fill="url(#sand)" stroke="#ffedc5" stroke-width="4" d="M-4000 280H-30Q30 269 93 280T230 280T362 278T482 281H4000V400H-4000Z"/>

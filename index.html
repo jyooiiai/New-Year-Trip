@@ -96,22 +96,19 @@ html:has(#viewer[open]){overflow:hidden}
 #viewer img{width:100%;height:100%;object-fit:contain}
 #viewer button{margin:auto;background:#ffffff20;color:white;padding:0 22px;height:48px}
 @media (prefers-reduced-motion:no-preference){
- .photo-frame{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease}
- .photo-frame.ready{grid-template-rows:1fr}
- .photo-frame>div{overflow:hidden}
  #viewer[open] img{animation:rise .25s ease-out}
 }
-html.night{--ocean:#ad375f}
-.midnight{position:absolute;inset:0;background:#ad375f;z-index:-1;pointer-events:none;opacity:0}
-.midnight:before{content:"";position:absolute;bottom:0;left:0;width:100%;height:min(85.23vw,475px);background:url(midnight.svg?v=5) center/100% 100%}
+html.night{--ocean:#102e58}
+.midnight{position:absolute;inset:0;background:#102e58;z-index:-1;pointer-events:none;opacity:0}
+.midnight:before{content:"";position:absolute;bottom:0;left:0;width:100%;height:min(85.23vw,475px);background:url(midnight.svg?v=6) center/100% 100%}
 .show{position:absolute;width:min(100%,557.33px);aspect-ratio:440/375;bottom:0;left:50%;transform:translateX(-50%)}
 .waterlight{position:absolute;inset:61.6% 0 auto;height:13.87%;background:url(reflections.svg) center/contain no-repeat}
 .watcher{position:absolute;top:52%;height:33.333%;transform-origin:50% 94%;background:center/contain no-repeat}
 .dog{left:22.727%;width:30%;background-image:url(penny.svg)}
 .cat{left:47.727%;width:35.91%;background-image:url(jiayi.svg)}
-.burst{position:absolute;aspect-ratio:1;width:20%;left:2%;top:37%;background:#ffe9a1;--delay:-1.2s;-webkit-mask:url(fireworks.svg?v=3) center/contain no-repeat;mask:url(fireworks.svg?v=3) center/contain no-repeat}
-.burst+.burst{left:77%;top:38%;width:18%;background:#fff1f6;--delay:-3.6s}
-h1 .greeting{position:absolute;inset:0;opacity:0;width:6.35em;height:auto;color:#ffe0ee;filter:drop-shadow(0 3px #93244c)}
+.burst{position:absolute;aspect-ratio:1;width:20%;left:2%;top:37%;background:#ffdf74;--delay:-1.2s;-webkit-mask:url(fireworks.svg?v=3) center/contain no-repeat;mask:url(fireworks.svg?v=3) center/contain no-repeat}
+.burst+.burst{left:77%;top:38%;width:18%;background:#ffbfdf;--delay:-3.6s}
+h1 .greeting{position:absolute;inset:0;opacity:0;width:6.35em;height:auto;color:#ffe0ee;filter:drop-shadow(0 3px #132b55)}
 .night .midnight,.night .greeting{opacity:1}
 .night h1 svg:first-child{opacity:0}
 .night .friend{top:54%;width:23%;height:30%}
@@ -119,19 +116,19 @@ h1 .greeting{position:absolute;inset:0;opacity:0;width:6.35em;height:auto;color:
 .night .jiayi{right:27%}
 .night .friend span{top:74%}
 section{isolation:isolate}
-section:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:linear-gradient(#ffcade,#ffe9f1 170px,#fff5f7 385px,#fffaf4 640px);opacity:0}
+section:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:linear-gradient(#c3e5fa,#e6f5ff 170px,#f7fcff 385px,#fffaf1 640px);opacity:0}
 .night section:before{opacity:1}
-.night section{color:#652d44}
-.night nav:before{background:#ff9cc1;box-shadow:none}
+.night section{color:#183956}
+.night nav:before{background:#ffbcd6;box-shadow:none}
 .night section nav button[aria-pressed=true]{color:#551832}
-.night section :is(span,p,.credit,nav button){color:#785467}
-.night section :is(time,a){color:#a42355}
-.night h2 svg,.night summary>svg{color:#ca4779}
-.night details i{background:#ffd8e7;color:#af275e}
-.night details[open] i{background:#ffb9d3}
-.night details:before{border-color:#ee95b6}
-.night details+details{border-color:#f4d4df}
-.night header{text-shadow:0 1px 4px #822341}
+.night section :is(span,p,.credit,nav button){color:#49637a}
+.night section :is(time,a){color:#16638a}
+.night h2 svg,.night summary>svg{color:#42799d}
+.night details i{background:#d7ecfc;color:#1a648b}
+.night details[open] i{background:#b2dff8}
+.night details:before{border-color:#8fbfdb}
+.night details+details{border-color:#d4e5ef}
+.night header{text-shadow:0 1px 4px #102e58}
 @media (prefers-reduced-motion:no-preference){
  section:before{transition:opacity .25s ease}
  .midnight{transition:opacity .55s ease}
@@ -318,6 +315,18 @@ const large=viewer.querySelector('img')
 viewer.onclick=()=>viewer.close()
 viewer.onclose=()=>{large.removeAttribute('src');syncBeach()}
 
+const illustrations={
+ [hotel]:'hotel',
+ 'Pantai Cahaya Negeri':'cahaya',
+ 'Pantai Saujana':'saujana',
+ 'Dedaun Restaurant':'dedaun',
+ 'Port Dickson Waterfront':'waterfront',
+ 'ZUS Coffee':'coffee',
+ 'Tanjung Tuan Lighthouse':'lighthouse',
+ 'Barbosa Cove':'cove',
+ '椰树下玉记面馆 Coconut Bay':'noodles',
+ '好运面包王 Lucky King Bun':'bun'
+}
 const searches={
  [hotel]:'"The Best Location" "Port Dickson"',
  'Pantai Cahaya Negeri':'"Cahaya Negeri"',
@@ -361,38 +370,34 @@ async function showPhoto(container,place){
  link.target='_blank'
  link.rel='noopener'
  link.href='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(place+' Port Dickson Malaysia')
- link.textContent='Search photos of '+place
- container.append(link)
+ const thumb=document.createElement('button')
+ thumb.className='thumbnail'
+ thumb.setAttribute('aria-label','Enlarge image of '+place)
+ thumb.innerHTML=icon('expand')
+ const image=new Image()
+ image.src='places.svg#'+illustrations[place]
+ image.alt=place+' · Illustration'
+ thumb.prepend(image)
+ thumb.onclick=()=>{
+  large.src=image.src
+  large.alt=image.alt
+  viewer.showModal()
+  syncBeach()
+ }
+ link.textContent='Illustration · Search photos of '+place
+ container.append(thumb,link)
  try{
   if(!photos.has(place)) photos.set(place,findPhoto(place))
   const photo=await photos.get(place)
   if(!photo) return
-  const image=new Image()
+  const loaded=new Image()
+  loaded.src=photo.src
+  await loaded.decode()
+  image.src=loaded.src
   image.alt=place
-  image.src=photo.src
-  await image.decode()
-  const thumb=document.createElement('button')
-  thumb.className='thumbnail'
-  thumb.setAttribute('aria-label','Enlarge photo of '+place)
-  thumb.innerHTML=icon('expand')
-  thumb.prepend(image)
-  thumb.onclick=()=>{
-   large.src=image.src
-   large.alt=place
-   viewer.showModal()
-   syncBeach()
-  }
-  // Let the panel reach its natural height before revealing a cached photo.
-  const panel=container.closest('.panel')
-  await Promise.allSettled(panel.getAnimations().map(animation=>animation.finished))
   link.href=photo.url
   link.textContent=photo.credit
   link.className='credit'
-  const frame=document.createElement('div')
-  frame.className='photo-frame'
-  frame.appendChild(document.createElement('div')).append(thumb)
-  container.prepend(frame)
-  requestAnimationFrame(()=>requestAnimationFrame(()=>frame.classList.add('ready')))
  }catch{
   photos.delete(place)
  }
@@ -436,7 +441,7 @@ buttons.forEach((button,i)=>{
   if(document.querySelector('details')) pauseBeach(560)
   night=i===1
   document.documentElement.classList.toggle('night',night)
-  document.querySelector('meta[name="theme-color"]').content=night?'#ad375f':'#087495'
+  document.querySelector('meta[name="theme-color"]').content=night?'#102e58':'#087495'
   document.querySelector('h1').setAttribute('aria-label',night?'Happy New Year!':'Port Dickson')
   syncBeach()
   document.querySelector('nav').classList.toggle('second',i===1)
