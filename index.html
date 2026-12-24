@@ -14,7 +14,10 @@ html{--ocean:#087495;background:var(--ocean)}
 body{margin:0;background:var(--ocean);color:#204d69;font:15px Arial,sans-serif}
 main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 header{height:calc(min(85.23vw,475px) + env(safe-area-inset-top));flex:none;position:relative;isolation:isolate;overflow:hidden;background:var(--ocean);color:white;text-align:center;padding-top:calc(min(6vw,38px) + env(safe-area-inset-top));text-shadow:0 2px 8px #00325280}
-header object{pointer-events:none;position:absolute;bottom:0;left:0;width:100%;height:min(85.23vw,475px);z-index:-2}
+/* Keep the water texture separate from the moving foreground. */
+header:before,header:after,header object{pointer-events:none;position:absolute;bottom:0;left:0;width:100%;height:min(85.23vw,475px);z-index:-2}
+header:before{content:"";background:linear-gradient(#087495,#0c85a6 40%,#32c6cb 65%,#98efda 90%);z-index:-4}
+header:after{content:"";background:url(ripples.svg) center top/min(53.64vw,299px) auto;mask-image:linear-gradient(#0002,#0001 45%,#0008 90%);z-index:-3}
 small{font-size:clamp(10px,2.65vw,14px);letter-spacing:.22em;font-weight:bold}
 small:before,small:after{content:'✦';margin:0 10px}
 @font-face{font-family:Pacifico;src:url(fonts/pacifico.woff2) format('woff2');font-display:swap}
@@ -104,7 +107,7 @@ html:has(#viewer[open]){overflow:hidden}
 <body>
 <main>
 <header>
-<object data="summer.svg?v=6" type="image/svg+xml" tabindex="-1" aria-hidden="true"></object>
+<object data="summer.svg?v=7" type="image/svg+xml" tabindex="-1" aria-hidden="true"></object>
 <div class="friends">
  <button class="friend penny" data-animal="penny" aria-label="Play with Penny the dog"><span>Penny</span></button>
  <button class="friend jiayi" data-animal="jiayi" aria-label="Play with Jia Yi the cat"><span>Jia Yi</span></button>
@@ -204,9 +207,32 @@ const days=[
  ]
 ]
 const viewer=document.querySelector('#viewer')
+// Stop continuous motion while the illustration is hidden or the page scrolls.
+let inView=true
+let motionTimer
+function syncBeach(){
+ const root=beach.contentDocument?.documentElement
+ root?.classList.toggle('paused',!inView || document.hidden || viewer.open || !!motionTimer)
+}
+new IntersectionObserver(([entry])=>{
+ inView=entry.isIntersecting
+ syncBeach()
+}).observe(beach)
+beach.addEventListener('load',syncBeach)
+document.addEventListener('visibilitychange',syncBeach)
+function pauseBeach(duration){
+ const alreadyPaused=!!motionTimer
+ clearTimeout(motionTimer)
+ motionTimer=setTimeout(()=>{
+  motionTimer=null
+  syncBeach()
+ },duration)
+ if(!alreadyPaused) syncBeach()
+}
+window.addEventListener('scroll',()=>pauseBeach(180),{passive:true})
 const large=viewer.querySelector('img')
 viewer.onclick=()=>viewer.close()
-viewer.onclose=()=>large.removeAttribute('src')
+viewer.onclose=()=>{large.removeAttribute('src');syncBeach()}
 
 const searches={
  [hotel]:'"The Best Location" "Port Dickson"',
@@ -270,6 +296,7 @@ async function showPhoto(container,place){
    large.src=image.src
    large.alt=place
    viewer.showModal()
+   syncBeach()
   }
   // Let the panel reach its natural height before revealing a cached photo.
   const panel=container.closest('.panel')
@@ -293,6 +320,7 @@ function setupStop(stop){
  let expanded=false
  stop.querySelector('summary').onclick=event=>{
   event.preventDefault()
+  pauseBeach(480)
   expanded=!expanded
   const from=stop.open?panel.getBoundingClientRect().height:0
   motion?.cancel()
@@ -311,7 +339,7 @@ function setupStop(stop){
   motion=panel.animate([
    {height:from+'px',opacity:Math.min(1,from/full)},
    {height:expanded?full+'px':'0px',opacity:expanded?1:0}
-  ],{duration:expanded?360:280,easing:'cubic-bezier(.25,.75,.25,1)'})
+  ],{duration:expanded?290:230,easing:'cubic-bezier(.25,.75,.25,1)'})
   motion.onfinish=finish
  }
 }
@@ -321,6 +349,7 @@ buttons.forEach((button,i)=>{
  button.insertAdjacentHTML('afterbegin',icon(i?'sun':'sunset'))
  button.onclick=()=>{
   if(button.getAttribute('aria-pressed')==='true') return
+  if(document.querySelector('details')) pauseBeach(560)
   document.querySelector('nav').classList.toggle('second',i===1)
   document.querySelector('section').classList.toggle('switching',!!document.querySelector('details'))
   buttons.forEach(b=>b.setAttribute('aria-pressed',b===button))
