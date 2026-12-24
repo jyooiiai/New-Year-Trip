@@ -11,9 +11,10 @@
 <link rel="preload" href="fonts/pacifico.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 *{box-sizing:border-box}
-html{--ocean:#087495;--paper:#fff3d4;--end:#fffdf7;background:linear-gradient(var(--ocean) 0 50%,var(--end) 50%) no-repeat var(--end)}
-body:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ocean);pointer-events:none;z-index:4}
-body{margin:0;color:#204d69;font:15px Arial,sans-serif}
+html{--ocean:#087495;--paper:#fff3d4;--end:#fffdf7;background-color:var(--ocean)}
+/* Keep the solid page canvas blue for iOS status-bar sampling. */
+body:before{content:"";position:fixed;inset:-100vh 0 auto;height:calc(100vh + env(safe-area-inset-top,0px));background:var(--ocean);pointer-events:none;z-index:4}
+body{margin:0;background-color:var(--ocean);color:#204d69;font:15px Arial,sans-serif}
 main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 header{height:calc(min(85.23vw,475px) + env(safe-area-inset-top));flex:none;position:relative;isolation:isolate;overflow:hidden;background:var(--ocean);color:white;text-align:center;padding-top:calc(min(6vw,38px) + env(safe-area-inset-top));text-shadow:0 2px 8px #00325280}
 /* Keep the water texture separate from the moving foreground. */
@@ -177,6 +178,7 @@ html{scroll-padding-block:calc(80px + env(safe-area-inset-top)) calc(92px + env(
  gap:3px clamp(6px,2.2vw,12px);align-content:center;justify-content:center;
  max-width:320px;text-align:left;color:#183956;height:52px;font-size:clamp(14px,4vw,16px)
 }
+.prep:after{content:"";position:absolute;inset:100% 0 auto;height:100vh;background:var(--end);pointer-events:none}
 .prep:before{content:"";height:34px;width:1px;background:#d3e1e8}
 .prep button:first-child{order:-1}
 .prep svg{grid-row:1/3;width:clamp(31px,9.5vw,40px);height:auto;padding:7px;border-radius:13px;color:white;background:var(--accent)}
